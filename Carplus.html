@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>格上租車（CARPLUS）專屬租購與彈性合約比較器</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Chart.js 繪製累積現金流折線圖 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- 載入 Google Fonts Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090e1a',
+              900: '#0f172a',
+              850: '#131d33',
+              800: '#1e293b',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- 主容器 -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- ==================== 1. 頂部標題列 ==================== -->
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0 shadow-md">
+          <!-- 車輛圖示 SVG -->
+          <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 17a2 2 0 100-4 2 2 0 000 4zm8 0a2 2 0 100-4 2 2 0 000 4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13V8a2 2 0 012-2h9l4 4h2a1 1 0 011 1v4a2 2 0 01-2 2h-1m-12 0h6" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              格上租車（CARPLUS）全方案專屬租購與彈性合約比較器
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+              寶齡富錦生技專案
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            完整內建格上 6 份官方書面報價單（標準保證金 vs. 10萬低保證金 × 36/48/60期）、買斷折舊稅險、以及 5% 營業稅 / 20% 營所稅節稅對決
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 text-xs text-slate-600 shrink-0">
+        <div class="font-bold text-slate-800">報價單驗證基準</div>
+        <div class="text-slate-500 mt-0.5">2026/11/18 格上正式報價單全車系</div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. 第一步：選擇保證金模式與租期 ==================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+        <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-blue-700">
+          STEP 1 ｜ 選擇保證金模式與租期結構
+        </h2>
+        <span class="text-xs text-slate-400">先決定保證金條件與合約年限，下方車款報價將即時連動</span>
+      </div>
+
+      <!-- 1-A：兩個主模式大按鈕 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="depositModeContainer">
+        <!-- 由 JS 動態渲染「標準保證金方案」與「10 萬低保證金方案」 -->
+      </div>
+
+      <!-- 1-B：三個期數切換按鈕 -->
+      <div class="pt-1">
+        <div class="text-xs font-bold text-slate-500 mb-2">選擇合約期數：</div>
+        <div class="grid grid-cols-3 gap-3" id="termButtonsContainer">
+          <!-- 由 JS 動態渲染「36 期（3年）」、「48 期（4年）」、「60 期（5年）」 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 第二步：選擇格上全車系車款 ==================== -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-blue-700">
+          STEP 2 ｜ 選擇格上全車系車款（依據上方方案即時顯示月租與保證金）
+        </h2>
+        <span class="text-xs text-slate-400">共 6 款格上正式報價車型</span>
+      </div>
+      <div id="vehicleCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- 由 JS 動態渲染 6 張車款卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. 第三步：深藍色 FINANCIAL ANALYSIS DASHBOARD ==================== -->
+    <main class="bg-navy-900 text-white rounded-3xl shadow-2xl border border-slate-800 p-5 sm:p-8 space-y-6">
+
+      <!-- 儀表板頂部標題列 -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <div class="text-xs font-bold tracking-widest text-amber-400 uppercase mb-1">
+            STEP 3 ｜ FINANCIAL ANALYSIS DASHBOARD
+          </div>
+          <h2 id="dashboardTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            格上租車（CARPLUS） ｜ 現代 PORTER II 雙廂(冷藏)（標準保證金 ・ 36期）
+          </h2>
+        </div>
+        <div class="bg-navy-850 border border-slate-700/80 rounded-xl px-4 py-2.5 flex items-center gap-3 self-start lg:self-auto">
+          <span class="text-xs text-slate-400">適用稅務法規</span>
+          <span class="text-xs sm:text-sm font-bold text-sky-400">營業稅 5% 扣抵 + 營所稅 20% 抵減</span>
+        </div>
+      </div>
+
+      <!-- 四個核心數據指標卡片 (4-Column KPI Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+        <!-- KPI 1: 合約期初總資金流出 -->
+        <div class="bg-navy-850 border border-slate-700/70 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-slate-400">合約期初總資金流出</span>
+              <span id="kpi1Badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
+                標準保證金
+              </span>
+            </div>
+            <div id="kpi1Value" class="text-2xl sm:text-3xl font-extrabold text-white mt-2 tracking-tight">
+              NT$ 384,800
+            </div>
+          </div>
+          <div id="kpi1Sub" class="text-xs text-slate-400 mt-3 pt-2.5 border-t border-slate-800/80">
+            保證金 NT$ 356,000 + 首期租金 NT$ 28,800
+          </div>
+        </div>
+
+        <!-- KPI 2: 合約期間總租金支出 -->
+        <div class="bg-navy-850 border border-slate-700/70 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-slate-400">合約期間總租金支出</span>
+              <span id="kpi2MonthlyBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
+                $28,800 /月
+              </span>
+            </div>
+            <div id="kpi2Value" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-2 tracking-tight">
+              NT$ 1,036,800
+            </div>
+          </div>
+          <div id="kpi2Sub" class="text-xs text-slate-400 mt-3 pt-2.5 border-t border-slate-800/80">
+            36 個月總租金支出（含營業稅）
+          </div>
+        </div>
+
+        <!-- KPI 3: 期滿購回總投入（含尾款） -->
+        <div class="bg-navy-850 border border-slate-700/70 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-slate-400">期滿購回總投入（含尾款）</span>
+              <span id="kpi3TailBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">
+                需補尾款 $0
+              </span>
+            </div>
+            <div id="kpi3Value" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-2 tracking-tight">
+              NT$ 1,392,800
+            </div>
+          </div>
+          <div id="kpi3Sub" class="text-xs text-slate-400 mt-3 pt-2.5 border-t border-slate-800/80">
+            保證金 $356,000 抵充 + 尾款 $0（購回價 $356,000）
+          </div>
+        </div>
+
+        <!-- KPI 4: 合法節稅後實質淨支出（對決公司買斷） -->
+        <div class="bg-navy-850 border border-sky-500/40 rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-sky-500/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-slate-300">合法節稅後實質淨支出</span>
+              <span id="kpi4DiffBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                租購省下 NT$ 17,365
+              </span>
+            </div>
+            <div id="kpi4Value" class="text-2xl sm:text-3xl font-extrabold text-sky-400 mt-2 tracking-tight">
+              NT$ 1,061,181
+            </div>
+          </div>
+          <div id="kpi4Sub" class="text-xs text-slate-400 mt-3 pt-2.5 border-t border-slate-800/80">
+            同期間公司買斷稅後淨支出 NT$ 1,078,545
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==================== 5. 金流比較折線圖（含「加購格上安心用車」切換開關） ==================== -->
+      <div class="bg-navy-850 border border-slate-700/70 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-2 border-b border-slate-800/80">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+              <h3 class="text-sm sm:text-base font-bold text-white">
+                方案期間累積現金流走勢圖（現金買斷 vs. 格上租購含期滿購回）
+              </h3>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">
+              橫軸為合約年期，縱軸為稅前累積現金流出（元）
+            </p>
+          </div>
+
+          <!-- 安心用車切換開關（放置於金流線圖右上角） -->
+          <div class="bg-navy-900 border border-slate-700 rounded-xl px-4 py-2.5 flex items-center justify-between sm:justify-end gap-3 shrink-0">
+            <div class="text-left sm:text-right">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                <span>加購格上安心用車</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 rounded">
+                  +$500/月
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-400">維保達 24h 免費代步車</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="peaceOfMindToggle" class="sr-only peer" checked onchange="renderDashboard()" />
+              <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Chart.js 畫布容器 -->
+        <div class="relative w-full h-64 sm:h-72">
+          <canvas id="cashFlowChart"></canvas>
+        </div>
+      </div>
+
+      <!-- ==================== 6. 底部雙欄明細與動態財務建議卡片 ==================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- 左欄：官方報價單合約條件與明細 -->
+        <div class="bg-navy-850 border border-slate-700/70 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2 text-amber-300 font-bold text-sm">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>格上官方報價單合約條件與明細</span>
+          </div>
+          <ul id="contractDetailsList" class="text-xs sm:text-[13px] text-slate-300 space-y-2 leading-relaxed list-disc pl-4">
+            <!-- 由 JS 動態填入對應車型與方案條款 -->
+          </ul>
+        </div>
+
+        <!-- 右欄：寶齡富錦生技財務採購評估建議 -->
+        <div class="bg-navy-850 border border-slate-700/70 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-2 text-sky-400 font-bold text-sm">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span>寶齡富錦生技財務採購評估建議</span>
+          </div>
+          <div id="financialAdviceBox" class="text-xs sm:text-[13px] text-slate-300 space-y-2 leading-relaxed">
+            <!-- 由 JS 動態生成財務建議 -->
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- ==================== 7. 底部可收合橫向總比較表（反映所選車款全六種方案） ==================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="comparisonTableTitle" class="text-base sm:text-lg font-extrabold text-slate-900">
+              【現代 PORTER II 雙廂(冷藏)】格上全六種合約方案（標準保證金 vs 10萬保證金 × 36/48/60期）總比較表
+            </h3>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            同步連動上方「加購格上安心用車（+$500/月）」開關狀態，點擊任一列可直接切換至該方案檢視
+          </p>
+        </div>
+        <button
+          id="toggleTableBtn"
+          onclick="toggleComparisonTable()"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm shrink-0"
+        >
+          <span id="toggleTableBtnText">收合橫向總比較表</span>
+          <svg id="toggleTableIcon" class="w-4 h-4 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 總表內容區塊（預設展開方便直接檢視與截圖） -->
+      <div id="comparisonTableWrapper" class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] sm:text-xs font-bold text-slate-600 uppercase tracking-wider">
+              <th class="py-3.5 px-4 sm:px-6">格上合約方案</th>
+              <th class="py-3.5 px-4">期初保證金</th>
+              <th class="py-3.5 px-4">實際月租金</th>
+              <th class="py-3.5 px-4">期滿購回價</th>
+              <th class="py-3.5 px-4">期滿需補差額</th>
+              <th class="py-3.5 px-4">未稅前總投入</th>
+              <th class="py-3.5 px-4">稅後實質淨支出</th>
+              <th class="py-3.5 px-4 sm:px-6">與買斷稅後差額</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+            <!-- 由 JS 動態渲染六列方案對比 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 頁尾說明 -->
+    <footer class="text-center text-xs text-slate-400 pb-4">
+      寶齡富錦生技製造部 ｜ 公務用車長期租購評估專案（數據依據 2026/11/18 格上汽車租賃全六份書面報價單）
+    </footer>
+
+  </div>
+
+  <!-- ==================== 核心邏輯與數據模型 ==================== -->
+  <script>
+    // 1-A. 保證金主模式定義
+    const DEPOSIT_MODES = [
+      {
+        id: 'std',
+        title: '標準保證金方案',
+        subtitle: '保證金 ＝ 期滿購回價',
+        badge: '期滿購回零尾款｜總資金成本最優',
+        desc: '期初依車價約 30% 繳納保證金，合約期滿時保證金全額抵充車輛購回價，無需再補任何尾款。'
+      },
+      {
+        id: 'low',
+        title: '10 萬低保證金方案',
+        subtitle: '期初統一 $100,000，期滿補購回尾款',
+        badge: '大幅釋放營運現金流｜降低期初門檻',
+        desc: '全車系期初保證金統一降至 10 萬元，保留公司充裕現金流；期滿若選擇買斷過戶，再補齊購回差額即可。'
+      }
+    ];
+
+    // 1-B. 期數定義
+    const TERMS = [
+      { months: 36, years: 3, label: '36 期（3年）', tag: '標準租購週期' },
+      { months: 48, years: 4, label: '48 期（4年）', tag: '中長期攤提' },
+      { months: 60, years: 5, label: '60 期（5年）', tag: '最低月付壓力' }
+    ];
+
+    // 全六種組合清單（供底部比較總表順序使用）
+    const ALL_PLAN_COMBINATIONS = [
+      { mode: 'std', months: 36, years: 3, name: '標準保證金 ・ 36期 (3年)' },
+      { mode: 'std', months: 48, years: 4, name: '標準保證金 ・ 48期 (4年)' },
+      { mode: 'std', months: 60, years: 5, name: '標準保證金 ・ 60期 (5年)' },
+      { mode: 'low', months: 36, years: 3, name: '10萬保證金 ・ 36期 (3年)' },
+      { mode: 'low', months: 48, years: 4, name: '10萬保證金 ・ 48期 (4年)' },
+      { mode: 'low', months: 60, years: 5, name: '10萬保證金 ・ 60期 (5年)' }
+    ];
+
+    // 2. 格上六款正式報價車型完整數據（源自 6 份書面報價單）
+    const VEHICLES = [
+      {
+        id: 'porter',
+        name: 'PORTER II 雙廂(冷藏)',
+        msrp: '118.8 萬',
+        highlightBadge: '★ 獨家冷鏈客製化',
+        specs: '車頭98.8萬+改裝20萬・貨廂 220×167×146cm・23°C恆溫',
+        buyoutPrice: 1170000,
+        annualTax: 21600,
+        annualInsurance: 100867,
+        isPorter: true,
+        plans: {
+          std_36: { monthly: 28300, deposit: 356000, buyoutResidual: 356000 },
+          std_48: { monthly: 24200, deposit: 300000, buyoutResidual: 300000 },
+          std_60: { monthly: 21900, deposit: 238000, buyoutResidual: 238000 },
+          low_36: { monthly: 29600, deposit: 100000, buyoutResidual: 356000 },
+          low_48: { monthly: 25200, deposit: 100000, buyoutResidual: 300000 },
+          low_60: { monthly: 22700, deposit: 100000, buyoutResidual: 238000 }
+        }
+      },
+      {
+        id: 'delica',
+        name: '中華得利卡 2.4 豪華型',
+        msrp: '83.8 萬',
+        highlightBadge: '傳統廂車大空間',
+        specs: '2.4汽油・5人座・車寬145cm載貨充裕',
+        buyoutPrice: 825000,
+        annualTax: 33690,
+        annualInsurance: 82286,
+        isPorter: false,
+        plans: {
+          std_36: { monthly: 21000, deposit: 250000, buyoutResidual: 250000 },
+          std_48: { monthly: 18200, deposit: 210000, buyoutResidual: 210000 },
+          std_60: { monthly: 16400, deposit: 168000, buyoutResidual: 168000 },
+          low_36: { monthly: 21900, deposit: 100000, buyoutResidual: 250000 },
+          low_48: { monthly: 18900, deposit: 100000, buyoutResidual: 210000 },
+          low_60: { monthly: 16900, deposit: 100000, buyoutResidual: 168000 }
+        }
+      },
+      {
+        id: 'zinger_high',
+        name: '中華 Zinger 精選型',
+        msrp: '78.9 萬',
+        highlightBadge: '',
+        specs: '1.5T渦輪・8速自排・Level 2 智駕安全',
+        buyoutPrice: 779000,
+        annualTax: 35760,
+        annualInsurance: 78305,
+        isPorter: false,
+        plans: {
+          std_36: { monthly: 20600, deposit: 240000, buyoutResidual: 240000 },
+          std_48: { monthly: 17700, deposit: 198000, buyoutResidual: 198000 },
+          std_60: { monthly: 16000, deposit: 158000, buyoutResidual: 158000 },
+          low_36: { monthly: 21100, deposit: 100000, buyoutResidual: 240000 },
+          low_48: { monthly: 18100, deposit: 100000, buyoutResidual: 198000 },
+          low_60: { monthly: 16200, deposit: 100000, buyoutResidual: 158000 }
+        }
+      },
+      {
+        id: 'zinger_std',
+        name: '中華 Zinger 標緻型',
+        msrp: '72.9 萬',
+        highlightBadge: '',
+        specs: '1.5T渦輪・8速自排・休旅級舒適底盤',
+        buyoutPrice: 719000,
+        annualTax: 35760,
+        annualInsurance: 74323,
+        isPorter: false,
+        plans: {
+          std_36: { monthly: 19500, deposit: 219000, buyoutResidual: 219000 },
+          std_48: { monthly: 16700, deposit: 183000, buyoutResidual: 183000 },
+          std_60: { monthly: 15100, deposit: 146000, buyoutResidual: 146000 },
+          low_36: { monthly: 19900, deposit: 100000, buyoutResidual: 219000 },
+          low_48: { monthly: 17000, deposit: 100000, buyoutResidual: 183000 },
+          low_60: { monthly: 15300, deposit: 100000, buyoutResidual: 146000 }
+        }
+      },
+      {
+        id: 'jspace',
+        name: '中華 J Space 1.5 精緻型',
+        msrp: '61.3 萬',
+        highlightBadge: '',
+        specs: '1.5汽油・5人座・新世代靈活都會廂車',
+        buyoutPrice: 605000,
+        annualTax: 35760,
+        annualInsurance: 66360,
+        isPorter: false,
+        plans: {
+          std_36: { monthly: 16900, deposit: 184000, buyoutResidual: 184000 },
+          std_48: { monthly: 14500, deposit: 154000, buyoutResidual: 154000 },
+          std_60: { monthly: 13200, deposit: 123000, buyoutResidual: 123000 },
+          low_36: { monthly: 17200, deposit: 100000, buyoutResidual: 184000 },
+          low_48: { monthly: 14700, deposit: 100000, buyoutResidual: 154000 },
+          low_60: { monthly: 13300, deposit: 100000, buyoutResidual: 123000 }
+        }
+      },
+      {
+        id: 'townace',
+        name: 'TOYOTA Town Ace 標準版',
+        msrp: '60.0 萬',
+        highlightBadge: '預算極省首選',
+        specs: '1.5汽油・5人座・豐田妥善率與極低養護',
+        buyoutPrice: 592000,
+        annualTax: 35760,
+        annualInsurance: 65033,
+        isPorter: false,
+        plans: {
+          std_36: { monthly: 14400, deposit: 180000, buyoutResidual: 180000 },
+          std_48: { monthly: 12600, deposit: 150000, buyoutResidual: 150000 },
+          std_60: { monthly: 11500, deposit: 120000, buyoutResidual: 120000 },
+          low_36: { monthly: 14700, deposit: 100000, buyoutResidual: 180000 },
+          low_48: { monthly: 12800, deposit: 100000, buyoutResidual: 150000 },
+          low_60: { monthly: 11600, deposit: 100000, buyoutResidual: 120000 }
+        }
+      }
+    ];
+
+    // 狀態管理
+    let selectedMode = 'std';      // 'std' 或 'low'
+    let selectedMonths = 36;       // 36, 48, 60
+    let selectedVehicleId = 'porter';
+    let cashFlowChartInstance = null;
+    let isTableExpanded = true;
+
+    // 數字格式化工具
+    function formatCurrency(num) {
+      return 'NT$ ' + Math.round(num).toLocaleString('zh-TW');
+    }
+
+    // 核心財務試算引擎（精確計算租購與同期間公司買斷之稅前、稅後實質淨支出）
+    function calculateFinancials(vehicle, mode, months, includePeaceOfMind) {
+      const planKey = `${mode}_${months}`;
+      const pData = vehicle.plans[planKey];
+      const years = months / 12;
+      const addonFee = includePeaceOfMind ? 500 : 0;
+      const actualMonthly = pData.monthly + addonFee;
+
+      // 1. 期初總資金流出 = 保證金 + 首期月租金
+      const initialOutflow = pData.deposit + actualMonthly;
+
+      // 2. 合約期間總租金支出 = 月數 * 實際月租金
+      const totalRent = actualMonthly * months;
+
+      // 3. 期滿購回需補尾款 = 期滿購回設定價 - 保證金（標準方案為 0；10萬保證金方案為差額）
+      const tailPayment = Math.max(0, pData.buyoutResidual - pData.deposit);
+
+      // 4. 期滿購回未稅前總投入 = 總租金支出 + 期滿購回設定價 (等同於 總租金 + 保證金 + 尾款)
+      const totalLeasingGross = totalRent + pData.buyoutResidual;
+
+      // 5. 格上租購合法節稅後實質淨支出（有效稅率係數 1 / 1.05 * 0.80 = 0.761905）：
+      const leasingNetAfterTax = (totalLeasingGross / 1.05) * 0.80;
+
+      // 6. 同期間公司買斷現金流出與稅後淨支出（3年 / 4年 / 5年）：
+      const totalBuyoutTax = vehicle.annualTax * years;
+      const totalBuyoutIns = vehicle.annualInsurance * years;
+      const totalBuyoutGross = vehicle.buyoutPrice + totalBuyoutTax + totalBuyoutIns;
+
+      const carExclVat = vehicle.buyoutPrice / 1.05;
+      const insExclVat = totalBuyoutIns / 1.05;
+      const taxExclVat = totalBuyoutTax; // 牌燃稅規費無 5% 營業稅
+      const buyoutNetAfterTax = (carExclVat + insExclVat + taxExclVat) * 0.80;
+
+      // 7. 租購相較買斷的稅後淨差額（正數代表租購更省錢）
+      const netSavings = buyoutNetAfterTax - leasingNetAfterTax;
+
+      // 8. 若為 10 萬低保證金方案，相較同期標準保證金方案期初釋放的營運資金
+      const stdSameTermDeposit = vehicle.plans[`std_${months}`].deposit;
+      const releasedCash = Math.max(0, stdSameTermDeposit - pData.deposit);
+
+      return {
+        planKey,
+        mode,
+        months,
+        years,
+        actualMonthly,
+        deposit: pData.deposit,
+        buyoutResidual: pData.buyoutResidual,
+        tailPayment,
+        initialOutflow,
+        totalRent,
+        totalLeasingGross,
+        leasingNetAfterTax,
+        totalBuyoutGross,
+        buyoutNetAfterTax,
+        netSavings,
+        releasedCash
+      };
+    }
+
+    // 渲染 STEP 1：保證金主模式按鈕與期數切換按鈕
+    function renderStep1Controls() {
+      // 1-A：兩個主模式大按鈕
+      const modeContainer = document.getElementById('depositModeContainer');
+      modeContainer.innerHTML = DEPOSIT_MODES.map(m => {
+        const isSelected = m.id === selectedMode;
+        const cardStyle = isSelected
+          ? 'bg-navy-900 text-white border-navy-900 shadow-lg ring-2 ring-blue-500/30'
+          : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-blue-400 hover:bg-white';
+        const subStyle = isSelected ? 'text-sky-300' : 'text-blue-600';
+        const badgeStyle = isSelected
+          ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30'
+          : 'bg-white text-slate-600 border border-slate-200';
+        const descStyle = isSelected ? 'text-slate-300' : 'text-slate-500';
+
+        return `
+          <button
+            type="button"
+            onclick="selectMode('${m.id}')"
+            class="text-left rounded-2xl p-4 sm:p-5 border transition-all duration-150 flex flex-col justify-between ${cardStyle}"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base sm:text-lg font-extrabold tracking-tight">${m.title}</span>
+                <span class="w-5 h-5 rounded-full flex items-center justify-center border ${isSelected ? 'border-sky-400 bg-sky-400/20' : 'border-slate-300'}">
+                  ${isSelected ? '<span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>' : ''}
+                </span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold mt-1 ${subStyle}">${m.subtitle}</div>
+              <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-md mt-2.5 ${badgeStyle}">
+                ${m.badge}
+              </span>
+            </div>
+            <p class="text-xs mt-3 leading-relaxed ${descStyle}">${m.desc}</p>
+          </button>
+        `;
+      }).join('');
+
+      // 1-B：三個期數按鈕
+      const termContainer = document.getElementById('termButtonsContainer');
+      termContainer.innerHTML = TERMS.map(t => {
+        const isSelected = t.months === selectedMonths;
+        const btnStyle = isSelected
+          ? 'bg-blue-600 text-white border-blue-600 shadow-md ring-2 ring-blue-500/25'
+          : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-white';
+        const tagStyle = isSelected ? 'text-blue-100' : 'text-slate-400';
+
+        return `
+          <button
+            type="button"
+            onclick="selectTerm(${t.months})"
+            class="rounded-xl py-3 px-3 sm:px-4 border text-center transition-all duration-150 ${btnStyle}"
+          >
+            <div class="text-sm sm:text-base font-extrabold">${t.label}</div>
+            <div class="text-[11px] mt-0.5 ${tagStyle}">${t.tag}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 渲染 STEP 2：六款車型選擇卡片（隨第一步方案動態顯示月租金與保證金）
+    function renderVehicleCards() {
+      const container = document.getElementById('vehicleCardsContainer');
+      const includePeaceOfMind = document.getElementById('peaceOfMindToggle').checked;
+      const addonFee = includePeaceOfMind ? 500 : 0;
+      const planKey = `${selectedMode}_${selectedMonths}`;
+
+      container.innerHTML = VEHICLES.map(v => {
+        const isSelected = v.id === selectedVehicleId;
+        const pData = v.plans[planKey];
+        const currentMonthly = pData.monthly + addonFee;
+
+        const cardClasses = isSelected
+          ? 'bg-white border-2 border-blue-600 shadow-md ring-4 ring-blue-500/10'
+          : 'bg-white border border-slate-200 hover:border-blue-300 hover:shadow-sm';
+
+        return `
+          <button
+            type="button"
+            onclick="selectVehicle('${v.id}')"
+            class="text-left rounded-2xl p-4 transition-all duration-150 flex flex-col justify-between ${cardClasses}"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-sm sm:text-base font-extrabold text-slate-900">${v.name}</span>
+                ${v.highlightBadge ? `
+                  <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md ${v.isPorter ? 'bg-indigo-600 text-white' : 'bg-emerald-100 text-emerald-800'}">
+                    ${v.highlightBadge}
+                  </span>
+                ` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold mt-2 ${isSelected ? 'text-blue-600' : 'text-slate-700'}">
+                <span>牌價 ${v.msrp}</span>
+                <span class="text-slate-300">・</span>
+                <span>月租 NT$ ${currentMonthly.toLocaleString('zh-TW')}</span>
+                <span class="text-slate-300">・</span>
+                <span class="text-slate-500 font-semibold">保證金 $${(pData.deposit / 10000).toFixed(pData.deposit % 10000 === 0 ? 0 : 1)}萬</span>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-2.5 pt-2 border-t border-slate-100">
+              ${v.specs}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 渲染深藍色儀表板、KPI 卡片、圖表、明細與總比較表
+    function renderDashboard() {
+      const modeObj = DEPOSIT_MODES.find(m => m.id === selectedMode);
+      const vehicle = VEHICLES.find(v => v.id === selectedVehicleId);
+      const includePeaceOfMind = document.getElementById('peaceOfMindToggle').checked;
+      const calc = calculateFinancials(vehicle, selectedMode, selectedMonths, includePeaceOfMind);
+
+      // 更新步驟一與步驟二卡片
+      renderStep1Controls();
+      renderVehicleCards();
+
+      // 1. 更新儀表板頂部標題
+      document.getElementById('dashboardTitle').textContent =
+        `格上租車（CARPLUS） ｜ ${vehicle.name}（${modeObj.title} ・ ${selectedMonths}期）`;
+
+      // 2. 更新 KPI 1：合約期初總資金流出
+      document.getElementById('kpi1Value').textContent = formatCurrency(calc.initialOutflow);
+      document.getElementById('kpi1Sub').textContent =
+        `保證金 ${formatCurrency(calc.deposit)} + 首期租金 ${formatCurrency(calc.actualMonthly)}`;
+      const kpi1Badge = document.getElementById('kpi1Badge');
+      if (calc.releasedCash > 0) {
+        kpi1Badge.textContent = `期初釋放 ${formatCurrency(calc.releasedCash)}`;
+        kpi1Badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+      } else {
+        kpi1Badge.textContent = '保證金等於購回價';
+        kpi1Badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300';
+      }
+
+      // 3. 更新 KPI 2：合約期間總租金支出
+      document.getElementById('kpi2Value').textContent = formatCurrency(calc.totalRent);
+      document.getElementById('kpi2MonthlyBadge').textContent =
+        `$${calc.actualMonthly.toLocaleString('zh-TW')} /月${includePeaceOfMind ? ' (含安心)' : ''}`;
+      document.getElementById('kpi2Sub').textContent =
+        `${selectedMonths} 個月總租金支出（含 5% 營業稅）`;
+
+      // 4. 更新 KPI 3：期滿購回總投入（含尾款）
+      document.getElementById('kpi3Value').textContent = formatCurrency(calc.totalLeasingGross);
+      const kpi3TailBadge = document.getElementById('kpi3TailBadge');
+      if (calc.tailPayment === 0) {
+        kpi3TailBadge.textContent = '期滿補差額 $0';
+        kpi3TailBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+      } else {
+        kpi3TailBadge.textContent = `期滿補差額 ${formatCurrency(calc.tailPayment)}`;
+        kpi3TailBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300';
+      }
+      document.getElementById('kpi3Sub').textContent =
+        `保證金 ${formatCurrency(calc.deposit)} 抵充 + 補差額 ${formatCurrency(calc.tailPayment)}（購回價 ${formatCurrency(calc.buyoutResidual)}）`;
+
+      // 5. 更新 KPI 4：合法節稅後實質淨支出（對決公司買斷）
+      document.getElementById('kpi4Value').textContent = formatCurrency(calc.leasingNetAfterTax);
+      document.getElementById('kpi4Sub').textContent =
+        `同期間（${calc.years}年）公司買斷稅後淨支出 ${formatCurrency(calc.buyoutNetAfterTax)}`;
+      const kpi4DiffBadge = document.getElementById('kpi4DiffBadge');
+      if (calc.netSavings >= 0) {
+        kpi4DiffBadge.textContent = `租購省下 ${formatCurrency(calc.netSavings)}`;
+        kpi4DiffBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+      } else {
+        kpi4DiffBadge.textContent = `租購多支出 ${formatCurrency(Math.abs(calc.netSavings))}`;
+        kpi4DiffBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300';
+      }
+
+      // 6. 更新底部左欄：官方報價單合約條件與明細
+      const detailsList = document.getElementById('contractDetailsList');
+      const customPorterItem = vehicle.isPorter
+        ? `<li class="text-amber-300 font-semibold">客製化冷鏈規格：車廂體 2200×1670×1460mm、內底版白鐵浪板、STA-818H 冷藏機（25°C ~ -5°C）。</li>`
+        : '';
+      const peaceItem = includePeaceOfMind
+        ? `<li class="text-sky-300 font-semibold">已加購「安心用車升級（+$500/月）」：定期保養全包及進廠維修逾 24 小時免費提供代步車。</li>`
+        : `<li class="text-slate-400">目前未勾選「安心用車升級」（日常保養維修由客戶自理，可隨時加購 +$500/月 享代步車）。</li>`;
+
+      detailsList.innerHTML = `
+        <li><strong>保險涵蓋（乙式全險）：</strong>乙式車體險免自負額、第三人責任傷害 200 萬 / 事故總額 1,000 萬、超額責任險 1,000 萬、車體免追償、竊盜險自負額 10%、駕駛險 100 萬、乘客險每人 100 萬。</li>
+        <li><strong>稅費與原廠贈品：</strong>內含全期牌照稅、燃料稅、監理規費、年度檢驗費、ETC，並<strong>免費贈送全車隔熱紙</strong>。</li>
+        ${customPorterItem}
+        ${peaceItem}
+        <li><strong>期滿處置彈性：</strong>${selectedMonths} 期屆滿可選擇依設定購回價（${formatCurrency(calc.buyoutResidual)}，扣除保證金 ${formatCurrency(calc.deposit)} 後需補 ${formatCurrency(calc.tailPayment)}）買斷過戶，或選擇續租。</li>
+      `;
+
+      // 7. 更新底部右欄：寶齡富錦生技財務採購評估建議
+      const adviceBox = document.getElementById('financialAdviceBox');
+      let planAdvice = '';
+      if (selectedMode === 'std') {
+        planAdvice = `
+          <p><strong class="text-white">★ 標準保證金（${selectedMonths}期）策略：</strong>期初繳交 ${formatCurrency(calc.deposit)} 保證金，因為保證金全額等於期滿購回價，合約屆滿過戶時<strong>無需再補任何尾款（$0）</strong>，整體分期資金成本最低。</p>
+        `;
+      } else {
+        planAdvice = `
+          <p><strong class="text-emerald-300">★ 10 萬低保證金（${selectedMonths}期）營運資金策略：</strong>期初保證金統一降至 <strong>NT$ 100,000</strong>，相較同期標準方案立刻為公司保留 <strong>${formatCurrency(calc.releasedCash)}</strong> 營運現金流；期滿若決定買斷過戶，僅需再補齊差額 <strong>${formatCurrency(calc.tailPayment)}</strong> 即可取得車輛所有權。</p>
+        `;
+      }
+
+      const taxAdvice = calc.netSavings >= 0
+        ? `<p><strong class="text-emerald-300">★ 稅務節稅優勢明顯：</strong>計入 5% 營業稅進項扣抵與 20% 營所稅費用抵減後，本方案稅後實質淨支出為 <strong>${formatCurrency(calc.leasingNetAfterTax)}</strong>，比同期間（${calc.years}年）公司現金買斷（${formatCurrency(calc.buyoutNetAfterTax)}）<strong>實質省下 ${formatCurrency(calc.netSavings)}</strong>。</p>`
+        : `<p><strong class="text-amber-300">★ 財務評估提醒：</strong>拉長租期或低保證金方案因分期資金成本較高，稅後淨支出較同期間買斷微幅高出 ${formatCurrency(Math.abs(calc.netSavings))}，但可換取免一次大額資本支出（CAPEX）與完整代步車營運保障。</p>`;
+
+      adviceBox.innerHTML = planAdvice + taxAdvice;
+
+      // 8. 更新累積現金流走勢圖（保持原有圖表結構與樣式）
+      updateCashFlowChart(vehicle, calc);
+
+      // 9. 更新下方「所選車款全六種方案橫向總比較表」（保持簡潔不花俏）
+      renderComparisonTable(vehicle, includePeaceOfMind);
+    }
+
+    // 繪製／更新 Chart.js 累積現金流走勢圖
+    function updateCashFlowChart(vehicle, calc) {
+      const ctx = document.getElementById('cashFlowChart').getContext('2d');
+
+      // 動態產生 X 軸節點（期初 Month 0、第 1 年底 ... 直到第 N 年底）
+      const labels = ['期初 (Month 0)'];
+      const buyoutPoints = [vehicle.buyoutPrice + vehicle.annualTax + vehicle.annualInsurance];
+      const leasingPoints = [calc.initialOutflow];
+
+      for (let y = 1; y <= calc.years; y++) {
+        labels.push(`第 ${y} 年底`);
+
+        // 買斷累積現金流：期初已含車價與第1年稅險，第2年起每年累加稅險
+        const cumBuyout = vehicle.buyoutPrice + (vehicle.annualTax + vehicle.annualInsurance) * y;
+        buyoutPoints.push(cumBuyout);
+
+        // 租購累積現金流：保證金 + 累積已繳租金
+        let cumLeasing = calc.deposit + (calc.actualMonthly * 12 * y);
+        // 若為最後一年底，加上「期滿購回需補尾款」以真實呈現買斷過戶的總現金流出
+        if (y === calc.years) {
+          cumLeasing += calc.tailPayment;
+        }
+        leasingPoints.push(cumLeasing);
+      }
+
+      if (cashFlowChartInstance) {
+        cashFlowChartInstance.destroy();
+      }
+
+      cashFlowChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '現金買斷累積現金流出（車價＋每年牌燃稅與保險）',
+              data: buyoutPoints,
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.15)',
+              borderWidth: 3,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#f59e0b',
+              tension: 0.15,
+              fill: false
+            },
+            {
+              label: '格上租購累積現金流出（保證金＋累積租金＋期滿購回補尾款）',
+              data: leasingPoints,
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.15)',
+              borderWidth: 3,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#38bdf8',
+              tension: 0.15,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                color: '#cbd5e1',
+                font: { family: 'Inter, Noto Sans TC', size: 12, weight: '600' },
+                usePointStyle: true,
+                padding: 18
+              }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleColor: '#f8fafc',
+              bodyColor: '#e2e8f0',
+              borderColor: '#334155',
+              borderWidth: 1,
+              padding: 12,
+              callbacks: {
+                label: function(context) {
+                  return `${context.dataset.label}: NT$ ${Math.round(context.parsed.y).toLocaleString('zh-TW')}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(148, 163, 184, 0.1)' },
+              ticks: { color: '#94a3b8', font: { size: 12, weight: '600' } }
+            },
+            y: {
+              grid: { color: 'rgba(148, 163, 184, 0.1)' },
+              ticks: {
+                color: '#94a3b8',
+                font: { size: 11 },
+                callback: function(value) {
+                  return (value / 10000).toFixed(0) + ' 萬';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 渲染底部「所選車款格上全六種合約方案橫向總比較表」
+    function renderComparisonTable(vehicle, includePeaceOfMind) {
+      document.getElementById('comparisonTableTitle').textContent =
+        `【${vehicle.name}】格上全六種合約方案（標準保證金 vs 10萬保證金 × 36/48/60期）總比較表`;
+
+      const tbody = document.getElementById('comparisonTableBody');
+      tbody.innerHTML = ALL_PLAN_COMBINATIONS.map(combo => {
+        const c = calculateFinancials(vehicle, combo.mode, combo.months, includePeaceOfMind);
+        const isCurrent = (combo.mode === selectedMode && combo.months === selectedMonths);
+        const rowBg = isCurrent ? 'bg-blue-50/70 font-semibold' : 'hover:bg-slate-50';
+        const diffHtml = c.netSavings >= 0
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">省下 ${formatCurrency(c.netSavings)}</span>`
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">多付 ${formatCurrency(Math.abs(c.netSavings))}</span>`;
+
+        return `
+          <tr onclick="selectCombo('${combo.mode}', ${combo.months})" class="cursor-pointer transition ${rowBg}">
+            <td class="py-3.5 px-4 sm:px-6 text-slate-900">
+              <div class="flex items-center gap-2">
+                <span>${combo.name}</span>
+                ${isCurrent ? '<span class="px-1.5 py-0.5 text-[10px] font-bold bg-blue-600 text-white rounded">檢視中</span>' : ''}
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-slate-700">${formatCurrency(c.deposit)}</td>
+            <td class="py-3.5 px-4 text-slate-900 font-bold">${formatCurrency(c.actualMonthly)}</td>
+            <td class="py-3.5 px-4 text-slate-700">${formatCurrency(c.buyoutResidual)}</td>
+            <td class="py-3.5 px-4 ${c.tailPayment === 0 ? 'text-emerald-600 font-bold' : 'text-amber-700 font-bold'}">
+              ${formatCurrency(c.tailPayment)}
+            </td>
+            <td class="py-3.5 px-4 text-slate-800">${formatCurrency(c.totalLeasingGross)}</td>
+            <td class="py-3.5 px-4 text-blue-700 font-extrabold">${formatCurrency(c.leasingNetAfterTax)}</td>
+            <td class="py-3.5 px-4 sm:px-6">${diffHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 切換保證金主模式
+    function selectMode(modeId) {
+      selectedMode = modeId;
+      renderDashboard();
+    }
+
+    // 切換租期
+    function selectTerm(months) {
+      selectedMonths = months;
+      renderDashboard();
+    }
+
+    // 從底部比較表點擊直接切換模式與期數
+    function selectCombo(modeId, months) {
+      selectedMode = modeId;
+      selectedMonths = months;
+      renderDashboard();
+    }
+
+    // 切換車型
+    function selectVehicle(vehicleId) {
+      selectedVehicleId = vehicleId;
+      renderDashboard();
+    }
+
+    // 收合／展開橫向總比較表
+    function toggleComparisonTable() {
+      isTableExpanded = !isTableExpanded;
+      const wrapper = document.getElementById('comparisonTableWrapper');
+      const btnText = document.getElementById('toggleTableBtnText');
+      const icon = document.getElementById('toggleTableIcon');
+
+      if (isTableExpanded) {
+        wrapper.classList.remove('hidden');
+        btnText.textContent = '收合橫向總比較表';
+        icon.classList.add('rotate-180');
+      } else {
+        wrapper.classList.add('hidden');
+        btnText.textContent = '展開橫向總比較表';
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    // 視窗載入後初始化渲染
+    window.onload = function() {
+      renderDashboard();
+    };
+  </script>
+</body>
+</html>
