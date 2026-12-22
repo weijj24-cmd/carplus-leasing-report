@@ -21,7 +21,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold text-slate-950">企業長期租車與租購真實詢價比較器</h1>
-          <p class="text-xs text-slate-500">專注於各廠商報價、現金買斷折讓、牌燃稅與保險支出，以及 20% 營所稅／5% 營業稅節稅對決</p>
+          <p class="text-xs text-slate-500">各廠商報價、現金買斷、牌照與養管費、保險及稅務情境比較</p>
         </div>
       </div>
     </div>
@@ -32,7 +32,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
           <span class="inline-block px-2.5 py-1 rounded bg-blue-50 text-blue-700 text-xs font-bold mb-1 border border-blue-200">
-            官方正式報價單驗證完畢（含和運/格上/萬和/匯豐/朝陽）
+            格上、和運、萬和書面報價已核對；其餘沿用原表
           </span>
           <h2 class="text-lg font-bold text-slate-900">第一步：選擇租賃商與租期方案</h2>
         </div>
@@ -52,6 +52,12 @@
         <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">選擇詢價車款</label>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="vehicle-selector-grid"></div>
       </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+<label class="text-xs font-semibold flex flex-wrap items-center gap-2 text-slate-500">稅務試算情境 <select id="taxScenario" onchange="renderAll()" class="rounded-lg border border-slate-300 bg-white text-slate-800 px-2 py-2 text-xs"><option value="estimate">5% 可扣抵＋20% 營所稅（情境）</option><option value="income">僅20% 營所稅（不扣抵營業稅）</option><option value="none">不計稅益（稅前）</option></select></label>
+<div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
+<label>格上保證金 <select id="carplusDeposit" class="rounded-lg bg-white border border-slate-300 px-2 py-2" onchange="renderAll()"><option value="std">標準</option><option value="low">10萬元</option></select></label>
+<label class="flex items-center gap-1"><input type="checkbox" id="carplusAddon" onchange="renderAll()"> 格上安心用車 +$500/月</label>
+</div></div>
     </section>
 
     <section class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl text-white p-6 shadow-md space-y-6">
@@ -61,8 +67,8 @@
           <h3 id="result-title" class="text-xl sm:text-2xl font-bold mt-0.5">載入中...</h3>
         </div>
         <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700 text-xs">
-          <span class="text-slate-400">適用法規：</span>
-          <span class="font-bold text-white">營業稅 5% 扣抵 ＋ 營所稅 20% 抵減</span>
+          <span class="text-slate-400">稅務情境：</span>
+          <span class="font-bold text-white"><span id="taxScenarioLabel">5% 可扣抵＋20% 營所稅（情境）</span></span>
         </div>
       </div>
 
@@ -78,12 +84,12 @@
           <div id="res-rent-sub" class="text-[11px] text-slate-400 mt-1">總租金支出</div>
         </div>
         <div class="bg-slate-800/60 rounded-xl p-4 border border-slate-700/80">
-          <div class="text-xs text-slate-400 mb-1">期滿處置與總現金流出</div>
+          <div class="text-xs text-slate-400 mb-1">期滿結清總現金支出</div>
           <div id="res-total-outflow" class="text-xl sm:text-2xl font-black text-emerald-400">-</div>
           <div id="res-outflow-sub" class="text-[11px] text-slate-400 mt-1">保證金與總租金總計</div>
         </div>
         <div class="bg-slate-800/60 rounded-xl p-4 border border-slate-700/80">
-          <div class="text-xs text-slate-400 mb-1">合法節稅後實質淨支出</div>
+          <div class="text-xs text-slate-400 mb-1">稅後試算淨支出</div>
           <div id="res-net-cost" class="text-xl sm:text-2xl font-black text-cyan-400">-</div>
           <div id="res-net-sub" class="text-[11px] text-slate-400 mt-1">扣抵 5% 營業稅與 20% 營所稅</div>
         </div>
@@ -118,7 +124,7 @@
     </section>
 
     <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-      <h3 class="text-base sm:text-lg font-bold text-slate-900">📊 一、各廠商官方報價與租購總額總覽（未含買斷稅險）</h3>
+      <h3 class="text-base sm:text-lg font-bold text-slate-900">📊 一、各廠商月租報價與期末處置總覽</h3>
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left border-collapse min-w-[1000px]" id="comparison-table">
           <thead>
@@ -126,9 +132,9 @@
               <th class="py-3.5 px-4">車型名稱</th>
               <th class="py-3.5 px-4">新車牌價</th>
               <th class="py-3.5 px-4">格上租購方案</th>
-              <th class="py-3.5 px-4">朝陽租購方案</th>
-              <th class="py-3.5 px-4">萬和租購方案</th>
-              <th class="py-3.5 px-4">匯豐方案 (買斷/租購)</th>
+              <th class="py-3.5 px-4">朝陽原表方案</th>
+              <th class="py-3.5 px-4">萬和租賃方案</th>
+              <th class="py-3.5 px-4">匯豐原表方案</th>
               <th class="py-3.5 px-4">和運 (Toyota原廠)</th>
             </tr>
           </thead>
@@ -144,17 +150,18 @@
           計算基準：<span id="tax-table-years-label">3</span> 年期累積總持有成本
         </span>
       </div>
+      <p class="text-xs text-slate-500">優先選取已確認期末購回價的方案中稅前總支出最低者；沒有已確認購回價時，僅展示原表購回估算或不列差額。和運購回價＝保證金（業務另行確認）；萬和未定固定購回價，不與買斷排名。格上控制項同步套用至全表。</p>
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left border-collapse min-w-[1040px]" id="pre-tax-comparison-table">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700">
               <th class="py-3.5 px-4">車型與牌照類別</th>
               <th class="py-3.5 px-4">公司買斷車價</th>
-              <th class="py-3.5 px-4">每年牌照＋燃料稅</th>
-              <th class="py-3.5 px-4">每年乙式＋強制險</th>
+              <th class="py-3.5 px-4">期間牌照＋養管費</th>
+              <th class="py-3.5 px-4">期間估計保費</th>
               <th class="py-3.5 px-4 bg-amber-50/70 text-amber-950">買斷含稅險總支出</th>
-              <th class="py-3.5 px-4 bg-blue-50/70 text-blue-950">最低價租購總支出</th>
-              <th class="py-3.5 px-4">未報稅前價差對比</th>
+              <th class="py-3.5 px-4 bg-blue-50/70 text-blue-950">可比較租購總支出</th>
+              <th class="py-3.5 px-4">稅前差額（租購－買斷）</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
@@ -164,27 +171,32 @@
 
     <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">💼 三、加入「企業報稅節稅（5% 營業稅 ＋ 20% 營所稅）」後最終實質淨支出對決</h3>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">💼 三、相同稅務情境下買斷與租購淨支出</h3>
         <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">
-          稅後實質淨成本
+          稅務情境試算
         </span>
       </div>
+      <p class="text-xs text-slate-500">沿用上表同一供應商與相同租期；購回金不視為租金，稅後結果僅為集團財會確認前的試算情境。</p>
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left border-collapse min-w-[1060px]" id="after-tax-comparison-table">
           <thead>
             <tr class="bg-slate-900 text-white text-xs font-bold">
               <th class="py-3.5 px-4">車型名稱</th>
-              <th class="py-3.5 px-4">買斷 5% 營業稅扣抵 ＋ 20% 營所稅節稅</th>
-              <th class="py-3.5 px-4 bg-slate-800 text-amber-300">買斷「稅後實質淨支出」</th>
-              <th class="py-3.5 px-4">租購 5% 營業稅扣抵 ＋ 20% 營所稅節稅</th>
-              <th class="py-3.5 px-4 bg-slate-800 text-cyan-300">租購「稅後實質淨支出」</th>
-              <th class="py-3.5 px-4">報稅後最終財務建議</th>
+              <th class="py-3.5 px-4">買斷估計稅益</th>
+              <th class="py-3.5 px-4 bg-slate-800 text-amber-300">買斷情境淨支出</th>
+              <th class="py-3.5 px-4">租購估計稅益</th>
+              <th class="py-3.5 px-4 bg-slate-800 text-cyan-300">租購情境淨支出</th>
+              <th class="py-3.5 px-4">試算差額（租購－買斷）</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
         </table>
       </div>
     </section>
+<div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600">
+<strong>共同計算基準（2026/12/22）</strong>：金額採含稅現金支出；保證金期滿依約結清退回，購回價另計。買斷車價與首年保險為既有估算，後續保費每年按前一年 88% 預估，非保險報價；牌照稅＋公路養管費依自用登記級距估算（PORTER 小貨車；得利卡、TOWN ACE、J SPACE 五人座及 Zinger 五人座按客貨兩用）。燃油、保養維修、未單列的監理規費、停車費、資金利息及期末轉售收入均未計入。安心用車另加 $500/月（若勾選），保養仍以正式合約為準。
+<br>稅後僅供情境試算：假設公司可列報租金及費用、具足夠課稅所得，符合扣抵條件的客貨/貨車暫以含稅價－含稅價÷1.05 計算進項稅；買斷以 5 年直線折舊、殘值暫設 0，保險及牌燃稅不另扣 5%。期末購回不當作租金費用，亦不預估購回發票扣抵及期滿後折舊；自用乘人小客車不預設可扣抵。實際租賃分類、發票、登記與折舊由財會確認。
+<br>資料：<a class="underline text-blue-700" href="https://www.tax.ntpc.gov.tw/cp-1017-1707-f8b26-1.html" target="_blank" rel="noopener">牌照稅級距</a>、<a class="underline text-blue-700" href="https://motclaw.motc.gov.tw/webMotcLaw2018/Law/ArticleContent?LawID=E0050037&amp;type=-1" target="_blank" rel="noopener">公路養管費級距</a>、<a class="underline text-blue-700" href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL011122" target="_blank" rel="noopener">小客車進項扣抵規定</a>、<a class="underline text-blue-700" href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/profit-seeking-enterprise-income-tax/operating-expense-calculation/noDPAYA" target="_blank" rel="noopener">折舊費用規定</a>。</div>
   </main>
 <script>
     const PROVIDERS = [
@@ -196,18 +208,18 @@
     ];
 
     const VEHICLES = [
-      { id: 'porter2_fridge', name: '現代 PORTER II 雙廂(冷藏) (格上租車)', shortName: 'PORTER II 雙廂(冷藏)', carPrice: 1188000, cashBuyPrice: 1170000, plateType: '小貨車 (2.5L柴油)', annualTax: 7200, annualIns: 38000 },
-      { id: 'delica', name: '中華得利卡 2.4 豪華型 (格上/匯豐/萬和)', shortName: '得利卡 2.4L', carPrice: 838000, cashBuyPrice: 825000, plateType: '小貨車 (2.4L汽油)', annualTax: 11230, annualIns: 31000 },
+      { id: 'porter2_fridge', name: '現代 PORTER II 雙廂(冷藏) (格上租車)', shortName: 'PORTER II 雙廂(冷藏)', carPrice: 1188000, cashBuyPrice: 1170000, plateType: '小貨車 (2.5L柴油)', annualTax: 10440, annualIns: 38000 },
+      { id: 'delica', name: '中華得利卡 2.4 豪華型 (格上/匯豐/萬和)', shortName: '得利卡 2.4L', carPrice: 838000, cashBuyPrice: 825000, plateType: '小客貨兩用 (2.4L汽油)', annualTax: 17410, annualIns: 31000 },
       { id: 'zinger', name: '中華 Zinger 精選型 (格上/匯豐/萬和)', shortName: 'Zinger 精選型 (5人)', carPrice: 789000, cashBuyPrice: 779000, plateType: '客貨兩用 (1.5T汽油)', annualTax: 11920, annualIns: 29500 },
       { id: 'zingerss', name: '中華 Zinger 標緻型 (格上/匯豐/萬和)', shortName: 'Zinger 標緻型 (5人)', carPrice: 729000, cashBuyPrice: 719000, plateType: '客貨兩用 (1.5T汽油)', annualTax: 11920, annualIns: 28000 },
-      { id: 'jspace', name: '中華 J Space 1.5 (格上/匯豐)', shortName: 'J Space 1.5', carPrice: 613000, cashBuyPrice: 605000, plateType: '小貨車/客貨 (1.5L)', annualTax: 11920, annualIns: 25000 },
-      { id: 'jspace57', name: '中華 J Space (57.3萬自排) (朝陽租賃)', shortName: 'J Space 57.3萬', carPrice: 573000, cashBuyPrice: 565000, plateType: '小貨車/客貨 (1.5L)', annualTax: 11920, annualIns: 24500 },
+      { id: 'jspace', name: '中華 J Space 1.5 (格上/匯豐)', shortName: 'J Space 1.5', carPrice: 613000, cashBuyPrice: 605000, plateType: '小客貨兩用 (1.5L)', annualTax: 11920, annualIns: 25000 },
+      { id: 'jspace57', name: '中華 J Space (57.3萬自排) (朝陽租賃)', shortName: 'J Space 57.3萬', carPrice: 573000, cashBuyPrice: 565000, plateType: '小客貨兩用 (1.5L)', annualTax: 11920, annualIns: 24500 },
       { id: 'zinger700', name: '中華 Zinger 載重700公斤 (朝陽租賃)', shortName: 'Zinger 700公斤', carPrice: 729000, cashBuyPrice: 719000, plateType: '客貨兩用 (1.5T汽油)', annualTax: 11920, annualIns: 28000 },
-      { id: 'townacetss', name: 'TOYOTA Town Ace (63.5萬 TSS版) (和運/朝陽)', shortName: 'Town Ace TSS版', carPrice: 635000, cashBuyPrice: 625000, plateType: '小貨車/客貨 (1.5L)', annualTax: 11920, annualIns: 24500 },
-      { id: 'townace', name: 'TOYOTA Town Ace (60萬 標準版) (和運/格上)', shortName: 'Town Ace 標準版', carPrice: 600000, cashBuyPrice: 592000, plateType: '小貨車/客貨 (1.5L)', annualTax: 11920, annualIns: 24500 },
-      { id: 'wanhe_zinger7', name: '萬和 Zinger 7人座客車 (萬和租車)', shortName: '萬和 Zinger 7人座', carPrice: 875000, cashBuyPrice: 860000, plateType: '7人座客車', annualTax: 11920, annualIns: 32000 },
-      { id: 'wanhe_delica8', name: '萬和 得利卡 8人座客貨 (萬和租車)', shortName: '萬和 得利卡 8人', carPrice: 833000, cashBuyPrice: 820000, plateType: '8人座客貨車', annualTax: 11230, annualIns: 31000 },
-      { id: 'wanhe_jspace8', name: '萬和 J Space 8人座客車 (萬和租車)', shortName: '萬和 J Space 8人', carPrice: 695000, cashBuyPrice: 685000, plateType: '8人座客車', annualTax: 11920, annualIns: 27000 }
+      { id: 'townacetss', name: 'TOYOTA Town Ace (63.5萬 TSS版) (和運/朝陽)', shortName: 'Town Ace TSS版', carPrice: 635000, cashBuyPrice: 625000, plateType: '小客貨兩用 (1.5L)', annualTax: 11920, annualIns: 24500 },
+      { id: 'townace', name: 'TOYOTA Town Ace (60萬 標準版) (和運/格上)', shortName: 'Town Ace 標準版', carPrice: 600000, cashBuyPrice: 592000, plateType: '小客貨兩用 (1.5L)', annualTax: 11920, annualIns: 24500 },
+      { id: 'wanhe_zinger7', name: '萬和 Zinger 7人座客車 (萬和租車)', shortName: '萬和 Zinger 7人座', carPrice: 875000, cashBuyPrice: 860000, plateType: '7人座客車', vatEligible: false, annualTax: 11920, annualIns: 32000 },
+      { id: 'wanhe_delica8', name: '萬和 得利卡 8人座客貨 (萬和租車)', shortName: '萬和 得利卡 8人', carPrice: 833000, cashBuyPrice: 820000, plateType: '8人座客貨車 (2.4L)', annualTax: 17410, annualIns: 31000 },
+      { id: 'wanhe_jspace8', name: '萬和 J Space 8人座客車 (萬和租車)', shortName: '萬和 J Space 8人', carPrice: 695000, cashBuyPrice: 685000, plateType: '8人座客車', vatEligible: false, annualTax: 11920, annualIns: 27000 }
     ];
 
     const QUOTES_DB = {
@@ -225,11 +237,11 @@
         zinger700: { 3: { monthly: 19300, deposit: 220000, residual: 200000 }, 4: { monthly: 15800, deposit: 220000, residual: 180000 }, 5: { monthly: 13800, deposit: 220000, residual: 160000 } }
       },
       wanhe: {
-        wanhe_zinger7: { 3: { monthly: 22400, deposit: 260000, residual: 250000 }, 4: { monthly: 19300, deposit: 220000, residual: 210000 }, 5: { monthly: 17500, deposit: 180000, residual: 170000 } },
-        wanhe_delica8: { 3: { monthly: 22000, deposit: 250000, residual: 240000 }, 4: { monthly: 19100, deposit: 210000, residual: 200000 }, 5: { monthly: 17300, deposit: 170000, residual: 160000 } },
-        wanhe_jspace8: { 3: { monthly: 18500, deposit: 200000, residual: 190000 }, 4: { monthly: 15900, deposit: 170000, residual: 160000 }, 5: { monthly: 14300, deposit: 140000, residual: 130000 } },
-        zingerss: { 3: { monthly: 20900, deposit: 220000, residual: 210000 }, 4: { monthly: 18000, deposit: 180000, residual: 170000 }, 5: { monthly: 16000, deposit: 150000, residual: 140000 } },
-        zinger: { 3: { monthly: 22000, deposit: 240000, residual: 230000 }, 4: { monthly: 18900, deposit: 200000, residual: 190000 }, 5: { monthly: 17000, deposit: 160000, residual: 150000 } }
+        wanhe_zinger7: { 3: { monthly: 22400, deposit: 260000, residual: null }, 4: { monthly: 19300, deposit: 220000, residual: null }, 5: { monthly: 17500, deposit: 180000, residual: null } },
+        wanhe_delica8: { 3: { monthly: 22000, deposit: 250000, residual: null }, 4: { monthly: 19100, deposit: 210000, residual: null }, 5: { monthly: 17300, deposit: 170000, residual: null } },
+        wanhe_jspace8: { 3: { monthly: 18500, deposit: 200000, residual: null }, 4: { monthly: 15900, deposit: 170000, residual: null }, 5: { monthly: 14300, deposit: 140000, residual: null } },
+        zingerss: { 3: { monthly: 20900, deposit: 220000, residual: null }, 4: { monthly: 18000, deposit: 180000, residual: null }, 5: { monthly: 16000, deposit: 150000, residual: null } },
+        zinger: { 3: { monthly: 22000, deposit: 240000, residual: null }, 4: { monthly: 18900, deposit: 200000, residual: null }, 5: { monthly: 17000, deposit: 160000, residual: null } }
       },
       huatong: {
         delica: { 3: { monthly: 21700, deposit: 250000, residual: 250000 }, 4: { monthly: 17900, deposit: 250000, residual: 250000 }, 5: { monthly: 15600, deposit: 250000, residual: 250000 } },
@@ -243,9 +255,88 @@
       }
     };
 
+    // 共用試算引擎 v2026.12.22；兩份 HTML 各自內嵌相同版本，避免額外依賴。
+    // 以租期結束日為比較截止日；若期滿購回，該日之後折舊/稅益不納入。
+    const TAX_SCENARIO_LABELS = {
+      estimate: '5% 可扣抵＋20% 營所稅（情境）',
+      income: '僅20% 營所稅（不扣抵營業稅）',
+      none: '不計稅益（稅前）'
+    };
+    const INSURANCE_FACTOR = 0.88;
+    const DEPRECIATION_YEARS = 5;
+    function annualInsuranceCost(v, year) {
+      return Math.round((v.annualIns ?? v.annualInsurance) * INSURANCE_FACTOR ** (year - 1));
+    }
+    function calculatePurchase(v, years, scenario='estimate') {
+      const price = v.cashBuyPrice ?? v.buyoutPrice;
+      const totalTax = v.annualTax * years;
+      const insurance = Array.from({length: years}, (_,i) => annualInsuranceCost(v,i+1)).reduce((a,b)=>a+b,0);
+      const gross = price + totalTax + insurance;
+      // Eligible taxable-business cargo model only. Insurance premium and statutory tax are not subject to this 5% deduction.
+      const vat = scenario === 'estimate' && v.vatEligible !== false ? Math.round(price - price/1.05) : 0;
+      const depreciation = (price-vat) * Math.min(years,DEPRECIATION_YEARS)/DEPRECIATION_YEARS;
+      const income = scenario === 'none' ? 0 : Math.round((depreciation + totalTax + insurance)*0.20);
+      return {price,totalTax,insurance,gross,vat,income,saving:vat+income,net:gross-vat-income};
+    }
+    function calculateLease(v,q,months,scenario='estimate',addon=0) {
+      const monthly = q.monthly + addon;
+      const deposit = q.deposit;
+      const residual = q.residual ?? q.buyoutResidual ?? null; // null = no confirmed buyback price
+      const totalRent = monthly*months;
+      const initial = deposit+monthly; // first rent paid in advance
+      const settlement = (residual ?? 0)-deposit; // positive supplement; negative refund
+      const gross = totalRent+(residual ?? 0);
+      // Illustrative rental-expense scenario, not an accounting conclusion on finance lease.
+      // The terminal purchase price is not a rental expense, and no terminal purchase VAT benefit is presumed.
+      const vat = scenario==='estimate' && v.vatEligible!==false ? Math.round(totalRent-totalRent/1.05) : 0;
+      const income = scenario==='none' ? 0 : Math.round((totalRent-vat)*0.20);
+      return {monthly,deposit,residual,totalRent,initial,settlement,gross,vat,income,saving:vat+income,net:gross-vat-income,ownsVehicle:residual!==null};
+    }
+    function calculateCashflow(v,lease,years) {
+      // Same timing in both tools: purchase price / first lease payment at time 0,
+      // insurance and taxes accumulated at yearly checkpoints; last point includes deposit refund and purchase.
+      const labels=['期初（首期）'],buy=[v.cashBuyPrice ?? v.buyoutPrice],rent=[lease.initial];
+      for(let y=1;y<=years;y++){
+        labels.push(`第 ${y} 年底${y===years?'（結清）':''}`);
+        const accumulated=calculatePurchase(v,y,'none').gross;
+        buy.push(accumulated);
+        const cumulativeRent = lease.deposit+lease.monthly*12*y+(y===years?lease.settlement:0);
+        rent.push(cumulativeRent);
+      }
+      return {labels,buy,rent};
+    }
+
+    const CARPLUS_LOW_MONTHLY = {"porter2_fridge": [29600, 25200, 22700], "delica": [21900, 18900, 16900], "zinger": [21100, 18100, 16200], "zingerss": [19900, 17000, 15300], "jspace": [17200, 14700, 13300], "townace": [14700, 12800, 11600]};
     let state = { providerId: 'carplus', vehicleId: 'porter2_fridge', years: 3 };
     let cashflowChartInstance = null;
 
+    const HAYUN_BUYBACK_CONFIRMED = true; // 2026/12/22 使用者確認：業務告知期末購回價等於保證金
+    function getQuote(provider,vehicle,years) {
+      const source=QUOTES_DB[provider]?.[vehicle]?.[years];
+      if(!source) return null;
+      const q={...source,provider};
+      if(provider==='carplus') {
+        if(document.getElementById('carplusDeposit').value==='low'){
+          q.monthly=CARPLUS_LOW_MONTHLY[vehicle][years-3];
+          q.deposit=100000;
+        }
+        if(document.getElementById('carplusAddon').checked) q.monthly+=500;
+        q.confirmed=true;
+      } else if(provider==='wanhe' || (provider==='hayun' && !HAYUN_BUYBACK_CONFIRMED)) {
+        q.residual=null; q.confirmed=false;
+      } else if(provider==='hayun') {
+        q.residual=q.deposit; q.confirmed=true;
+      } else {
+        q.confirmed=false; // old-entered quote and residual kept as a provisional scenario
+      }
+      return q;
+    }
+    function selectedScenario(){return document.getElementById('taxScenario').value;}
+    function priceDiff(n){return n===0?'金額相同':n>0?`租購多 ${formatNT(n)}`:`租購少 ${formatNT(-n)}`;}
+    function providerName(id){return getProviderById(id).name.split(' ')[0];}
+    function quoteTag(q){
+      return q.residual===null?'期滿退車／購回價未定':q.provider==='hayun'?'含購回（業務確認）':q.confirmed?'含約定購回':'原表購回估算';
+    }
     function formatNT(num) { return 'NT$ ' + num.toLocaleString('en-US'); }
     function getProviderById(id) { return PROVIDERS.find(p => p.id === id); }
     function getVehicleById(id) { return VEHICLES.find(v => v.id === id); }
@@ -293,7 +384,7 @@
       const vehicleGrid = document.getElementById('vehicle-selector-grid');
       vehicleGrid.innerHTML = currentProvider.vehicleIds.map(vid => {
         const v = getVehicleById(vid);
-        const q = QUOTES_DB[state.providerId]?.[vid]?.[state.years];
+        const q = getQuote(state.providerId,vid,state.years);
         const active = vid === state.vehicleId;
         let badgeHtml = vid === 'porter2_fridge' ? `<span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold shrink-0 whitespace-nowrap">⭐ 獨家冷藏車</span>` : '';
         return `<button type="button" data-vehicle="${vid}" class="vehicle-btn text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${active ? 'border-blue-600 bg-blue-50/70 text-slate-900 shadow-2xs' : 'border-slate-200 bg-white hover:border-slate-300 text-slate-800'}"><div class="flex items-center justify-between gap-1 mb-1"><span class="font-bold text-xs sm:text-sm">${v.shortName}</span>${badgeHtml}</div><div class="text-[11px] ${active ? 'text-blue-800 font-semibold' : 'text-slate-500'}">牌價 ${(v.carPrice / 10000).toFixed(1)}萬 ・ 月租 ${q ? formatNT(q.monthly) : '-'}</div></button>`;
@@ -305,35 +396,26 @@
     }
 
     function renderDashboard() {
-      const provider = getProviderById(state.providerId);
-      const vehicle = getVehicleById(state.vehicleId);
-      const quote = QUOTES_DB[state.providerId]?.[state.vehicleId]?.[state.years];
-
-      document.getElementById('result-title').textContent = `${provider.name} ｜ ${vehicle.name} (${state.years}年期租購)`;
-      if (!quote) return;
-
-      const initialCash = quote.deposit + quote.monthly;
-      const totalRent = quote.monthly * state.years * 12;
-      const totalOutflow = quote.deposit + totalRent;
-      const netCost = totalOutflow - (totalRent - (totalRent / 1.05)) - ((totalRent / 1.05) * 0.20);
-
-      document.getElementById('res-initial-cash').textContent = formatNT(initialCash);
-      document.getElementById('res-total-rent').textContent = formatNT(totalRent);
-      document.getElementById('res-total-outflow').textContent = formatNT(totalOutflow);
-      document.getElementById('res-net-cost').textContent = formatNT(Math.round(netCost));
-
-      document.getElementById('res-initial-sub').textContent = `保證金 ${formatNT(quote.deposit)} ＋ 首期租金 ${formatNT(quote.monthly)}`;
-      document.getElementById('res-rent-sub').textContent = `${state.years * 12} 個月總租金支出`;
-      document.getElementById('res-outflow-sub').textContent = `期滿可選買回（${formatNT(quote.residual || 0)}）或續租`;
-      document.getElementById('res-net-sub').textContent = `扣抵 5% 營業稅與 20% 營所稅節稅`;
-
-      const listEl = document.getElementById('contract-details-list');
-      listEl.innerHTML = state.providerId === 'chaoyang' 
-        ? `<li>• <strong>朝陽租賃方案：</strong>依據最新提供的報價資料。</li><li>• <strong>合約與明細：</strong>細節悉依正式簽訂之租賃合約書為準。</li>`
-        : `<li>• <strong>保險涵蓋：</strong>乙式免自負額、第三人責任險、超額責任險。</li><li>• <strong>規費與其他：</strong>含牌照稅、燃料稅、檢驗費及 ETC。</li>`;
-
-      document.getElementById('advisor-comment').innerHTML = `<strong>★ 財務採購建議：</strong>本方案為官方正式報價單驗證無誤之數據，已完整包含稅險與保證金結構。`;
-      updateCashflowChart(state.years);
+      const provider=getProviderById(state.providerId), v=getVehicleById(state.vehicleId), years=state.years;
+      const q=getQuote(state.providerId,state.vehicleId,years);
+      if(!q)return;
+      const scenario=selectedScenario(), l=calculateLease(v,q,years*12,scenario), b=calculatePurchase(v,years,scenario);
+      document.getElementById('taxScenarioLabel').textContent=TAX_SCENARIO_LABELS[scenario];
+      document.getElementById('result-title').textContent=`${provider.name} ｜ ${v.shortName}（${years}年・${quoteTag(q)}）`;
+      ['res-initial-cash','res-total-rent','res-total-outflow','res-net-cost'].forEach((id,i)=>document.getElementById(id).textContent=formatNT([l.initial,l.totalRent,l.gross,l.net][i]));
+      document.getElementById('res-initial-sub').textContent=`保證金 ${formatNT(l.deposit)} ＋ 首期 ${formatNT(l.monthly)}`;
+      document.getElementById('res-rent-sub').textContent=`${years*12} 期總租金（含稅）`;
+      document.getElementById('res-outflow-sub').textContent=l.ownsVehicle?`購回 ${formatNT(l.residual)} − 退保證金 ${formatNT(l.deposit)}`:`期滿退保證金 ${formatNT(l.deposit)}；未含購回`;
+      document.getElementById('res-net-sub').textContent=`${TAX_SCENARIO_LABELS[scenario]}；稅益 ${formatNT(l.saving)}`;
+      let details='';
+      if(q.provider==='carplus') details='格上：包含乙式、第三人等保險及報價所列稅費、規費；保養維修客戶自理。';
+      else if(q.provider==='hayun') details='和運：含乙式、第三人等保險及報價所列稅費／規費、代步車服務；保養維修由承租人承擔。書面載明期滿保證金無息退還；依使用者確認，業務另告知購回價等於保證金。';
+      else if(q.provider==='wanhe') details='萬和：期滿歸還車輛，保證金退還，第三人按市場公平價購回；書面未載明固定購回價。含乙式、稅費及出險代用車，保養維修自理。';
+      else details='本方案沿用原表輸入的月租、保證金及購回估算；本次未取得原始書面條款，不能視為確認購回價。';
+      document.getElementById('contract-details-list').innerHTML=`<li>• ${details}</li><li>• 合約期滿結清依正式契約；${l.ownsVehicle?`估計購回價 ${formatNT(l.residual)}，保證金退還 ${formatNT(l.deposit)}。`:'租賃支出不包含尚未約定的購回費用。'}</li>`;
+      const compare=l.ownsVehicle?`稅前：${priceDiff(l.gross-b.gross)}；選定稅務情境：${priceDiff(l.net-b.net)}。`:'期滿未取得車輛，不與期滿持有車輛的買斷／租購直接排名。';
+      document.getElementById('advisor-comment').textContent=`同期間買斷稅前 ${formatNT(b.gross)}，選定情境淨支出 ${formatNT(b.net)}。${compare} ${q.confirmed?'':'原表估算或未約定購回價。'}`;
+      updateCashflowChart(years);
     }
 
     function renderComparisonTable() {
@@ -344,64 +426,48 @@
       tbody.innerHTML = displayVehicles.map(vid => {
         const v = getVehicleById(vid);
         if (!v) return '';
-        const qC = QUOTES_DB.carplus[v.id]?.[years], qCy = QUOTES_DB.chaoyang[v.id]?.[years], qW = QUOTES_DB.wanhe[v.id]?.[years], qH = QUOTES_DB.huatong[v.id]?.[years], qHy = QUOTES_DB.hayun[v.id]?.[years];
-        return `<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.name}</td><td class="py-3.5 px-4 font-semibold text-slate-700">${(v.carPrice / 10000).toFixed(1)} 萬</td><td class="py-3.5 px-4">${qC ? `${formatNT(qC.monthly)}/月` : '-'}</td><td class="py-3.5 px-4">${qCy ? `${formatNT(qCy.monthly)}/月` : '-'}</td><td class="py-3.5 px-4">${qW ? `${formatNT(qW.monthly)}/月` : '-'}</td><td class="py-3.5 px-4">${qH ? `${formatNT(qH.monthly)}/月` : '-'}</td><td class="py-3.5 px-4">${qHy ? `${formatNT(qHy.monthly)}/月` : '-'}</td></tr>`;
+        const qC=getQuote('carplus',v.id,years),qCy=getQuote('chaoyang',v.id,years),qW=getQuote('wanhe',v.id,years),qH=getQuote('huatong',v.id,years),qHy=getQuote('hayun',v.id,years);
+        const quoteCell=q=>q?`${formatNT(q.monthly)}/月<div class="text-[10px] text-slate-500 mt-1">${quoteTag(q)}</div>`:'—';
+        return `<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.name}</td><td class="py-3.5 px-4 font-semibold text-slate-700">${(v.carPrice / 10000).toFixed(1)} 萬</td><td class="py-3.5 px-4">${quoteCell(qC)}</td><td class="py-3.5 px-4">${quoteCell(qCy)}</td><td class="py-3.5 px-4">${quoteCell(qW)}</td><td class="py-3.5 px-4">${quoteCell(qH)}</td><td class="py-3.5 px-4">${quoteCell(qHy)}</td></tr>`;
       }).join('');
     }
 
-    function renderTaxComparisonTables() {
-      const years = state.years;
-      document.getElementById('tax-table-years-label').textContent = years;
-      const preTaxTbody = document.querySelector('#pre-tax-comparison-table tbody');
-      const afterTaxTbody = document.querySelector('#after-tax-comparison-table tbody');
-      const coreVehicles = ['porter2_fridge', 'delica', 'zinger', 'zingerss', 'jspace', 'jspace57', 'zinger700', 'townacetss', 'townace'];
-
-      let preTaxRows = '', afterTaxRows = '';
-      coreVehicles.forEach(vid => {
-        const v = getVehicleById(vid);
-        if (!v) return;
-        let minLeaseTotal = Infinity, minLeaseName = '';
-        Object.keys(QUOTES_DB).forEach(pId => {
-          const q = QUOTES_DB[pId]?.[v.id]?.[years];
-          if (q) {
-            const total = q.deposit + q.monthly * years * 12;
-            if (total < minLeaseTotal) { minLeaseTotal = total; minLeaseName = PROVIDERS.find(p => p.id === pId)?.name.split(' ')[0] || ''; }
-          }
-        });
-        let totalTax = v.annualTax * years, totalIns = 0;
-        for (let y = 0; y < years; y++) totalIns += Math.round(v.annualIns * Math.pow(0.88, y));
-        const buyPreTotal = v.cashBuyPrice + totalTax + totalIns;
-        const buyTaxSave = Math.round(v.cashBuyPrice - (v.cashBuyPrice / 1.05)) + Math.round((((v.cashBuyPrice / 1.05) * (Math.min(years, 5) / 5)) + totalTax + totalIns) * 0.20);
-        const buyNet = buyPreTotal - buyTaxSave;
-        const leaseTaxSave = Math.round(minLeaseTotal - (minLeaseTotal / 1.05)) + Math.round((minLeaseTotal / 1.05) * 0.20);
-        const leaseNet = minLeaseTotal - leaseTaxSave;
-        const diff = leaseNet - buyNet;
-
-        preTaxRows += `<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.shortName} (${minLeaseName})</td><td class="py-3.5 px-4">${formatNT(v.cashBuyPrice)}</td><td class="py-3.5 px-4">${formatNT(totalTax)}</td><td class="py-3.5 px-4">${formatNT(totalIns)}</td><td class="py-3.5 px-4 font-bold text-amber-900 bg-amber-50/50">${formatNT(buyPreTotal)}</td><td class="py-3.5 px-4 font-bold text-blue-900 bg-blue-50/50">${formatNT(minLeaseTotal)}</td><td class="py-3.5 px-4 font-bold">${formatNT(minLeaseTotal - buyPreTotal)}</td></tr>`;
-        afterTaxRows += `<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.shortName}</td><td class="py-3.5 px-4">扣抵 ${formatNT(buyTaxSave)}</td><td class="py-3.5 px-4 font-bold text-amber-300 bg-slate-900">${formatNT(Math.round(buyNet))}</td><td class="py-3.5 px-4">扣抵 ${formatNT(leaseTaxSave)}</td><td class="py-3.5 px-4 font-bold text-cyan-300 bg-slate-900">${formatNT(Math.round(leaseNet))}</td><td class="py-3.5 px-4 font-bold">${diff > 0 ? `租購多支出 <span class="text-rose-600">${formatNT(Math.round(diff))}</span>` : `租購省下 <span class="text-emerald-600">${formatNT(Math.abs(Math.round(diff)))}</span>`}</td></tr>`;
-      });
-      preTaxTbody.innerHTML = preTaxRows;
-      afterTaxTbody.innerHTML = afterTaxRows;
+    function renderTaxComparisonTables(){
+      const years=state.years,scenario=selectedScenario();
+      document.getElementById('tax-table-years-label').textContent=years;
+      const preTaxTbody=document.querySelector('#pre-tax-comparison-table tbody'),afterTaxTbody=document.querySelector('#after-tax-comparison-table tbody');
+      let pre='',post='';
+      for(const v of VEHICLES.slice(0,9)){
+        const candidates=PROVIDERS.map(p=>getQuote(p.id,v.id,years)).filter(q=>q && q.residual!==null);
+        // Use confirmed fixed-buyback quotes when available; otherwise display old estimates, clearly marked.
+        const confirmed=candidates.filter(q=>q.confirmed);
+        const pool=confirmed.length?confirmed:candidates;
+        const options=pool.map(q=>({q,l:calculateLease(v,q,years*12,scenario)}));
+        options.sort((a,b)=>a.l.gross-b.l.gross);
+        const winner=options[0];
+        const b=calculatePurchase(v,years,scenario);
+        const n=x=>formatNT(x);
+        const diffHtml=(d)=>d===0?'相同':`<span class="font-bold ${d>0?'text-rose-600':'text-emerald-600'}">${priceDiff(d)}</span>`;
+        const who=winner?`<div class="text-[10px] text-slate-500 mt-1">${providerName(winner.q.provider)}${winner.q.provider==='hayun'?'（業務確認）':winner.q.confirmed?'':'（原表估算）'}</div>`:'<div class="text-[10px] text-slate-500 mt-1">無固定購回報價</div>';
+        const l=winner?.l;
+        pre+=`<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.shortName}${who}</td><td class="py-3.5 px-4">${n(v.cashBuyPrice)}</td><td class="py-3.5 px-4">${n(b.totalTax)}</td><td class="py-3.5 px-4">${n(b.insurance)}</td><td class="py-3.5 px-4 bg-amber-50/50 font-bold">${n(b.gross)}</td><td class="py-3.5 px-4 bg-blue-50/50 font-bold">${l?n(l.gross):'—'}</td><td class="py-3.5 px-4">${l?diffHtml(l.gross-b.gross):'不直接比較'}</td></tr>`;
+        post+=`<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.shortName}${who}</td><td class="py-3.5 px-4">${n(b.saving)}</td><td class="py-3.5 px-4 font-bold text-amber-300 bg-slate-900">${n(b.net)}</td><td class="py-3.5 px-4">${l?n(l.saving):'—'}</td><td class="py-3.5 px-4 font-bold text-cyan-300 bg-slate-900">${l?n(l.net):'—'}</td><td class="py-3.5 px-4">${l?diffHtml(l.net-b.net):'不直接比較'}</td></tr>`;
+      }
+      preTaxTbody.innerHTML=pre;afterTaxTbody.innerHTML=post;
     }
 
     function updateCashflowChart(years) {
       const ctx = document.getElementById('cashflowChart').getContext('2d');
       const vehicle = getVehicleById(state.vehicleId);
-      const quote = QUOTES_DB[state.providerId]?.[state.vehicleId]?.[years];
-      if (!quote) return;
-
-      let labels = ['期初 (Month 0)'], buyData = [vehicle.cashBuyPrice], leaseData = [quote.deposit];
-      let cb = vehicle.cashBuyPrice, cl = quote.deposit;
-      for (let y = 1; y <= years; y++) {
-        labels.push(`第 ${y} 年底`);
-        cb += (vehicle.annualTax + Math.round(vehicle.annualIns * Math.pow(0.88, y - 1)));
-        cl += (quote.monthly * 12);
-        buyData.push(cb); leaseData.push(cl);
-      }
+      const quote=getQuote(state.providerId,state.vehicleId,years);
+      if(!quote)return;
+      const lease=calculateLease(vehicle,quote,years*12,selectedScenario());
+      const flow=calculateCashflow(vehicle,lease,years);
+      const labels=flow.labels,buyData=flow.buy,leaseData=flow.rent;
       if (cashflowChartInstance) cashflowChartInstance.destroy();
       cashflowChartInstance = new Chart(ctx, {
         type: 'line',
-        data: { labels, datasets: [{ label: '現金買斷累積現金流出', data: buyData, borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.1)', fill: true, tension: 0.15 }, { label: '租購方案累積現金流出', data: leaseData, borderColor: '#38bdf8', backgroundColor: 'rgba(56, 189, 248, 0.1)', fill: true, tension: 0.15 }] },
+        data: { labels, datasets: [{ label: '現金買斷累積現金流出', data: buyData, borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.1)', fill: true, tension: 0.15 }, { label: '租賃累積現金流出（期末結清）', data: leaseData, borderColor: '#38bdf8', backgroundColor: 'rgba(56, 189, 248, 0.1)', fill: true, tension: 0.15 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } }, y: { ticks: { color: '#94a3b8', callback: v => (v / 10000).toFixed(0) + ' 萬' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } } } }
       });
     }
