@@ -9,6 +9,31 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     body { font-family: 'Inter', sans-serif; }
+    /* Compact comparison tables for PPT screenshots; calculations are unchanged. */
+    #comparison-table, #pre-tax-comparison-table, #after-tax-comparison-table {
+      width: 100%; border-collapse: collapse; font-size: 12px;
+    }
+    #comparison-table { min-width: 1000px; }
+    #pre-tax-comparison-table { min-width: 1040px; }
+    #after-tax-comparison-table { min-width: 1060px; }
+    #comparison-table th, #comparison-table td,
+    #pre-tax-comparison-table th, #pre-tax-comparison-table td,
+    #after-tax-comparison-table th, #after-tax-comparison-table td {
+      padding: 10px 12px; vertical-align: middle; line-height: 1.4;
+    }
+    #comparison-table td, #pre-tax-comparison-table td, #after-tax-comparison-table td {
+      white-space: nowrap;
+    }
+    #comparison-table tbody tr, #pre-tax-comparison-table tbody tr, #after-tax-comparison-table tbody tr {
+      height: 41px;
+    }
+    #comparison-table th, #pre-tax-comparison-table th { white-space: nowrap; }
+    #after-tax-comparison-table th { line-height: 1.35; }
+    .table-note { margin-top: 8px; font-size: 11px; line-height: 1.5; color: #64748b; }
+    @media (min-width: 1280px) {
+      #comparison-table, #pre-tax-comparison-table, #after-tax-comparison-table { font-size: 13px; }
+      #comparison-table td, #pre-tax-comparison-table td, #after-tax-comparison-table td { padding-top: 11px; padding-bottom: 11px; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
@@ -124,7 +149,7 @@
     </section>
 
     <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-      <h3 class="text-base sm:text-lg font-bold text-slate-900">📊 一、各廠商月租報價與期末處置總覽</h3>
+      <h3 class="text-base sm:text-lg font-bold text-slate-900">📊 一、各廠商官方月租報價總覽（未含買斷稅險）</h3>
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left border-collapse min-w-[1000px]" id="comparison-table">
           <thead>
@@ -132,15 +157,16 @@
               <th class="py-3.5 px-4">車型名稱</th>
               <th class="py-3.5 px-4">新車牌價</th>
               <th class="py-3.5 px-4">格上租購方案</th>
-              <th class="py-3.5 px-4">朝陽原表方案</th>
+              <th class="py-3.5 px-4">朝陽租賃方案</th>
               <th class="py-3.5 px-4">萬和租賃方案</th>
-              <th class="py-3.5 px-4">匯豐原表方案</th>
+              <th class="py-3.5 px-4">匯豐方案（買斷／租購）</th>
               <th class="py-3.5 px-4">和運 (Toyota原廠)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
         </table>
       </div>
+      <p class="table-note">註：格上、和運及萬和報價已核對；朝陽與匯豐沿用原表。萬和未約定固定購回價。</p>
     </section>
 
     <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
@@ -150,48 +176,48 @@
           計算基準：<span id="tax-table-years-label">3</span> 年期累積總持有成本
         </span>
       </div>
-      <p class="text-xs text-slate-500">優先選取已確認期末購回價的方案中稅前總支出最低者；沒有已確認購回價時，僅展示原表購回估算或不列差額。和運購回價＝保證金（業務另行確認）；萬和未定固定購回價，不與買斷排名。格上控制項同步套用至全表。</p>
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left border-collapse min-w-[1040px]" id="pre-tax-comparison-table">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700">
               <th class="py-3.5 px-4">車型與牌照類別</th>
               <th class="py-3.5 px-4">公司買斷車價</th>
-              <th class="py-3.5 px-4">期間牌照＋養管費</th>
-              <th class="py-3.5 px-4">期間估計保費</th>
+              <th class="py-3.5 px-4">期間牌照＋燃料稅</th>
+              <th class="py-3.5 px-4">期間乙式＋強制險</th>
               <th class="py-3.5 px-4 bg-amber-50/70 text-amber-950">買斷含稅險總支出</th>
-              <th class="py-3.5 px-4 bg-blue-50/70 text-blue-950">可比較租購總支出</th>
-              <th class="py-3.5 px-4">稅前差額（租購－買斷）</th>
+              <th class="py-3.5 px-4 bg-blue-50/70 text-blue-950">最低價租購總支出</th>
+              <th class="py-3.5 px-4">未報稅前價差對比</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
         </table>
       </div>
+      <p class="table-note">註：稅費、保費均為所選租期內累計金額；價差＝租購－買斷。優先比較已確認購回價方案；＊為原表購回估算，和運購回價依業務確認等於保證金。萬和未約定固定購回價，不納入排名。</p>
     </section>
 
     <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">💼 三、相同稅務情境下買斷與租購淨支出</h3>
+        <h3 id="after-tax-title" class="text-base sm:text-lg font-bold text-slate-900">💼 三、加入「企業報稅節稅（5% 營業稅 ＋ 20% 營所稅）」後最終實質淨支出對決</h3>
         <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 border border-emerald-200">
-          稅務情境試算
+          稅後實質淨成本（試算）
         </span>
       </div>
-      <p class="text-xs text-slate-500">沿用上表同一供應商與相同租期；購回金不視為租金，稅後結果僅為集團財會確認前的試算情境。</p>
       <div class="overflow-x-auto rounded-xl border border-slate-200">
         <table class="w-full text-left border-collapse min-w-[1060px]" id="after-tax-comparison-table">
           <thead>
             <tr class="bg-slate-900 text-white text-xs font-bold">
               <th class="py-3.5 px-4">車型名稱</th>
-              <th class="py-3.5 px-4">買斷估計稅益</th>
-              <th class="py-3.5 px-4 bg-slate-800 text-amber-300">買斷情境淨支出</th>
-              <th class="py-3.5 px-4">租購估計稅益</th>
-              <th class="py-3.5 px-4 bg-slate-800 text-cyan-300">租購情境淨支出</th>
-              <th class="py-3.5 px-4">試算差額（租購－買斷）</th>
+              <th id="buy-saving-header" class="py-3.5 px-4">買斷 5% 營業稅扣抵 ＋ 20% 營所稅節稅</th>
+              <th class="py-3.5 px-4 bg-slate-800 text-amber-300">買斷「稅後實質淨支出」</th>
+              <th id="lease-saving-header" class="py-3.5 px-4">租購 5% 營業稅扣抵 ＋ 20% 營所稅節稅</th>
+              <th class="py-3.5 px-4 bg-slate-800 text-cyan-300">租購「稅後實質淨支出」</th>
+              <th class="py-3.5 px-4">報稅後最終財務建議</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
         </table>
       </div>
+      <p class="table-note">註：沿用稅前表所選租賃商及租期；＊為原表購回估算。稅益依目前選擇的稅務情境試算，購回價不列為租金，實際稅務認列由財會確認。</p>
     </section>
 <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600">
 <strong>共同計算基準（2026/12/22）</strong>：金額採含稅現金支出；保證金期滿依約結清退回，購回價另計。買斷車價與首年保險為既有估算，後續保費每年按前一年 88% 預估，非保險報價；牌照稅＋公路養管費依自用登記級距估算（PORTER 小貨車；得利卡、TOWN ACE、J SPACE 五人座及 Zinger 五人座按客貨兩用）。燃油、保養維修、未單列的監理規費、停車費、資金利息及期末轉售收入均未計入。安心用車另加 $500/月（若勾選），保養仍以正式合約為準。
@@ -427,7 +453,7 @@
         const v = getVehicleById(vid);
         if (!v) return '';
         const qC=getQuote('carplus',v.id,years),qCy=getQuote('chaoyang',v.id,years),qW=getQuote('wanhe',v.id,years),qH=getQuote('huatong',v.id,years),qHy=getQuote('hayun',v.id,years);
-        const quoteCell=q=>q?`${formatNT(q.monthly)}/月<div class="text-[10px] text-slate-500 mt-1">${quoteTag(q)}</div>`:'—';
+        const quoteCell=q=>q?`<span title="${quoteTag(q)}">${formatNT(q.monthly)}/月</span>`:'—';
         return `<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.name}</td><td class="py-3.5 px-4 font-semibold text-slate-700">${(v.carPrice / 10000).toFixed(1)} 萬</td><td class="py-3.5 px-4">${quoteCell(qC)}</td><td class="py-3.5 px-4">${quoteCell(qCy)}</td><td class="py-3.5 px-4">${quoteCell(qW)}</td><td class="py-3.5 px-4">${quoteCell(qH)}</td><td class="py-3.5 px-4">${quoteCell(qHy)}</td></tr>`;
       }).join('');
     }
@@ -436,6 +462,11 @@
       const years=state.years,scenario=selectedScenario();
       document.getElementById('tax-table-years-label').textContent=years;
       const preTaxTbody=document.querySelector('#pre-tax-comparison-table tbody'),afterTaxTbody=document.querySelector('#after-tax-comparison-table tbody');
+      const scenarioLabel={estimate:'5% 營業稅 ＋ 20% 營所稅',income:'20% 營所稅',none:'不計稅益'}[scenario];
+      document.getElementById('after-tax-title').textContent=scenario==='none'?'💼 三、不計稅益情境下買斷與租購總支出對比':`💼 三、加入「企業報稅節稅（${scenarioLabel}）」後最終實質淨支出對決`;
+      const savingLabel={estimate:'5% 營業稅扣抵 ＋ 20% 營所稅節稅',income:'20% 營所稅節稅',none:'稅益（不計）'}[scenario];
+      document.getElementById('buy-saving-header').textContent='買斷 '+savingLabel;
+      document.getElementById('lease-saving-header').textContent='租購 '+savingLabel;
       let pre='',post='';
       for(const v of VEHICLES.slice(0,9)){
         const candidates=PROVIDERS.map(p=>getQuote(p.id,v.id,years)).filter(q=>q && q.residual!==null);
@@ -447,11 +478,12 @@
         const winner=options[0];
         const b=calculatePurchase(v,years,scenario);
         const n=x=>formatNT(x);
-        const diffHtml=(d)=>d===0?'相同':`<span class="font-bold ${d>0?'text-rose-600':'text-emerald-600'}">${priceDiff(d)}</span>`;
-        const who=winner?`<div class="text-[10px] text-slate-500 mt-1">${providerName(winner.q.provider)}${winner.q.provider==='hayun'?'（業務確認）':winner.q.confirmed?'':'（原表估算）'}</div>`:'<div class="text-[10px] text-slate-500 mt-1">無固定購回報價</div>';
+        const diffHtml=(d)=>d===0?'相同':`租購${d>0?'多支出':'省下'} <span class="font-bold ${d>0?'text-rose-600':'text-emerald-600'}">${formatNT(Math.abs(d))}</span>`;
+        const preDiff=(d)=>`<span class="font-bold ${d<0?'text-emerald-600':'text-slate-800'}">${d<0?'−':''}${formatNT(Math.abs(d))}</span>`;
+        const who=winner?` (${providerName(winner.q.provider)}${winner.q.confirmed?'':'＊'})`:' (無固定購回報價)';
         const l=winner?.l;
-        pre+=`<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.shortName}${who}</td><td class="py-3.5 px-4">${n(v.cashBuyPrice)}</td><td class="py-3.5 px-4">${n(b.totalTax)}</td><td class="py-3.5 px-4">${n(b.insurance)}</td><td class="py-3.5 px-4 bg-amber-50/50 font-bold">${n(b.gross)}</td><td class="py-3.5 px-4 bg-blue-50/50 font-bold">${l?n(l.gross):'—'}</td><td class="py-3.5 px-4">${l?diffHtml(l.gross-b.gross):'不直接比較'}</td></tr>`;
-        post+=`<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.shortName}${who}</td><td class="py-3.5 px-4">${n(b.saving)}</td><td class="py-3.5 px-4 font-bold text-amber-300 bg-slate-900">${n(b.net)}</td><td class="py-3.5 px-4">${l?n(l.saving):'—'}</td><td class="py-3.5 px-4 font-bold text-cyan-300 bg-slate-900">${l?n(l.net):'—'}</td><td class="py-3.5 px-4">${l?diffHtml(l.net-b.net):'不直接比較'}</td></tr>`;
+        pre+=`<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.shortName}${who}</td><td class="py-3.5 px-4">${n(v.cashBuyPrice)}</td><td class="py-3.5 px-4">${n(b.totalTax)}</td><td class="py-3.5 px-4">${n(b.insurance)}</td><td class="py-3.5 px-4 bg-amber-50/50 font-bold text-amber-900">${n(b.gross)}</td><td class="py-3.5 px-4 bg-blue-50/50 font-bold text-blue-900">${l?n(l.gross):'—'}</td><td class="py-3.5 px-4">${l?preDiff(l.gross-b.gross):'不直接比較'}</td></tr>`;
+        post+=`<tr class="border-b border-slate-100 hover:bg-slate-50/80"><td class="py-3.5 px-4 font-bold text-slate-900">${v.shortName}${who}</td><td class="py-3.5 px-4">扣抵 ${n(b.saving)}</td><td class="py-3.5 px-4 font-bold text-amber-300 bg-slate-900">${n(b.net)}</td><td class="py-3.5 px-4">${l?'扣抵 '+n(l.saving):'—'}</td><td class="py-3.5 px-4 font-bold text-cyan-300 bg-slate-900">${l?n(l.net):'—'}</td><td class="py-3.5 px-4">${l?diffHtml(l.net-b.net):'不直接比較'}</td></tr>`;
       }
       preTaxTbody.innerHTML=pre;afterTaxTbody.innerHTML=post;
     }
