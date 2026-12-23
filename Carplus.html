@@ -58,14 +58,14 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            完整內建格上 6 份官方書面報價單（標準保證金 vs. 10萬低保證金 × 36/48/60期）、買斷稅險、折舊及稅務情境比較
+            四款車正式報價｜標準保證金／已取得之10萬保證金 × 36/48/60期，買斷稅險與稅務情境比較
           </p>
         </div>
       </div>
 
       <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 text-xs text-slate-600 shrink-0">
         <div class="font-bold text-slate-800">報價單驗證基準</div>
-        <div class="text-slate-500 mt-0.5">2026/11/18 格上正式報價單全車系</div>
+        <div class="text-slate-500 mt-0.5">2026/12/23 更新｜雙廂最新版及既有廂車報價</div>
       </div>
     </header>
 
@@ -93,16 +93,16 @@
     </section>
 
     <div class="flex justify-end"><label class="text-xs font-semibold flex flex-wrap items-center gap-2 text-slate-500">稅務試算情境 <select id="taxScenario" onchange="renderDashboard()" class="rounded-lg border border-slate-300 bg-white text-slate-800 px-2 py-2 text-xs"><option value="estimate">5% 可扣抵＋20% 營所稅（情境）</option><option value="income">僅20% 營所稅（不扣抵營業稅）</option><option value="none">不計稅益（稅前）</option></select></label></div>
-    <!-- ==================== 3. 第二步：選擇格上全車系車款 ==================== -->
+    <!-- ==================== 3. 第二步：選擇本案四款車 ==================== -->
     <section class="space-y-2.5">
       <div class="flex items-center justify-between px-1">
         <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-blue-700">
-          STEP 2 ｜ 選擇格上全車系車款（依據上方方案即時顯示月租與保證金）
+          STEP 2 ｜ 選擇本案四款車（依據上方方案即時顯示月租與保證金）
         </h2>
-        <span class="text-xs text-slate-400">共 6 款格上正式報價車型</span>
+        <span class="text-xs text-slate-400">共 4 款車；雙廂10萬方案未報價</span>
       </div>
-      <div id="vehicleCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        <!-- 由 JS 動態渲染 6 張車款卡片 -->
+      <div id="vehicleCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- 由 JS 動態渲染 4 張車款卡片 -->
       </div>
     </section>
 
@@ -116,7 +116,7 @@
             STEP 3 ｜ FINANCIAL ANALYSIS DASHBOARD
           </div>
           <h2 id="dashboardTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-            格上租車（CARPLUS） ｜ 現代 PORTER II 雙廂(冷藏)（標準保證金 ・ 36期）
+            格上租車（CARPLUS） ｜ PORTER II 雙廂（全配）（標準保證金 ・ 36期）
           </h2>
         </div>
         <div class="bg-navy-850 border border-slate-700/80 rounded-xl px-4 py-2.5 flex items-center gap-3 self-start lg:self-auto">
@@ -181,7 +181,7 @@
 
       </div>
 
-      <!-- ==================== 5. 金流比較折線圖（含「加購格上安心用車」切換開關） ==================== -->
+      <!-- ==================== 5. 金流比較折線圖（含「安心用車費用情境」切換開關） ==================== -->
       <div class="bg-navy-850 border border-slate-700/70 rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-2 border-b border-slate-800/80">
           <div>
@@ -200,7 +200,7 @@
           <div class="bg-navy-900 border border-slate-700 rounded-xl px-4 py-2.5 flex items-center justify-between sm:justify-end gap-3 shrink-0">
             <div class="text-left sm:text-right">
               <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                <span>加購格上安心用車</span>
+                <span>安心用車費用情境</span>
                 <span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 rounded">
                   +$500/月
                 </span>
@@ -236,13 +236,13 @@
           </ul>
         </div>
 
-        <!-- 右欄：寶齡富錦生技財務採購評估建議 -->
+        <!-- 右欄：買斷與租購支出比較 -->
         <div class="bg-navy-850 border border-slate-700/70 rounded-2xl p-5 space-y-3">
           <div class="flex items-center gap-2 text-sky-400 font-bold text-sm">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
-            <span>寶齡富錦生技財務採購評估建議</span>
+            <span>買斷與租購支出比較</span>
           </div>
           <div id="financialAdviceBox" class="text-xs sm:text-[13px] text-slate-300 space-y-2 leading-relaxed">
             <!-- 由 JS 動態生成財務建議 -->
@@ -259,11 +259,11 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h3 id="comparisonTableTitle" class="text-base sm:text-lg font-extrabold text-slate-900">
-              【現代 PORTER II 雙廂(冷藏)】格上全六種合約方案（標準保證金 vs 10萬保證金 × 36/48/60期）總比較表
+              【PORTER II 雙廂（全配）】格上各合約方案（標準保證金 vs 10萬保證金 × 36/48/60期）總比較表
             </h3>
           </div>
           <p class="text-xs text-slate-500 mt-1">
-            同步連動上方「加購格上安心用車（+$500/月）」開關狀態，點擊任一列可直接切換至該方案檢視
+            同步連動上方「安心用車費用情境（+$500/月）」開關狀態，點擊任一列可直接切換至該方案檢視
           </p>
         </div>
         <button
@@ -301,12 +301,12 @@
     </section>
 
 <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-600">
-<strong>共同計算基準（2026/12/22）</strong>：金額採含稅現金支出；保證金期滿依約結清退回，購回價另計。買斷車價與首年保險為既有估算，後續保費每年按前一年 88% 預估，非保險報價；牌照稅＋公路養管費依自用登記級距估算（PORTER 小貨車；得利卡、TOWN ACE、J SPACE 五人座及 Zinger 五人座按客貨兩用）。燃油、保養維修、未單列的監理規費、停車費、資金利息及期末轉售收入均未計入。安心用車另加 $500/月（若勾選），保養仍以正式合約為準。
+<strong>共同計算基準（2026/12/23）</strong>：雙廂兩車以格上最新36／48／60期書面報價的全配方案為準，原廠牌價分別98.8／103.8萬，買斷暫以牌價＋8.1萬（尾門4.8萬、帆布鐵架2.7萬、防水墊及倒車雷達各0.3萬）估算。行車記錄器＋電子後視鏡未有獨立買斷價格，未再計入；折扣未確認。格上月租已含報價所列客製配件，不重複加價。雙廂新版10萬保證金方案皆未報價；原冷藏車報價不沿用。得利卡及Town Ace沿用前次報價及買斷估值。首年保險雙廂統一暫估38,000元（卡旺非正式保險報價），其他沿用原估算，後續每年按前一年88%估算。牌照稅＋公路養管費按原自用登記級距估算（雙廂小貨車、得利卡與Town Ace客貨兩用）。燃油、維修保養、未單列規費、停車、資金利息與期末轉售收入未計入。安心用車＋500元/月為額外試算選項，實際新合約是否適用須確認。
 <br>稅後僅供情境試算：假設公司可列報租金及費用、具足夠課稅所得，符合扣抵條件的客貨/貨車暫以含稅價－含稅價÷1.05 計算進項稅；買斷以 5 年直線折舊、殘值暫設 0，保險及牌燃稅不另扣 5%。期末購回不當作租金費用，亦不預估購回發票扣抵及期滿後折舊；自用乘人小客車不預設可扣抵。實際租賃分類、發票、登記與折舊由財會確認。
 <br>資料：<a class="underline text-blue-700" href="https://www.tax.ntpc.gov.tw/cp-1017-1707-f8b26-1.html" target="_blank" rel="noopener">牌照稅級距</a>、<a class="underline text-blue-700" href="https://motclaw.motc.gov.tw/webMotcLaw2018/Law/ArticleContent?LawID=E0050037&amp;type=-1" target="_blank" rel="noopener">公路養管費級距</a>、<a class="underline text-blue-700" href="https://law-out.mof.gov.tw/LawContent.aspx?id=GL011122" target="_blank" rel="noopener">小客車進項扣抵規定</a>、<a class="underline text-blue-700" href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/profit-seeking-enterprise-income-tax/operating-expense-calculation/noDPAYA" target="_blank" rel="noopener">折舊費用規定</a>。</div>
     <!-- 頁尾說明 -->
     <footer class="text-center text-xs text-slate-400 pb-4">
-      寶齡富錦生技製造部 ｜ 公務用車長期租購評估專案（數據依據 2026/11/18 格上汽車租賃全六份書面報價單）
+      寶齡富錦生技製造部 ｜ 公務用車長期租購評估專案（數據依據 格上既有報價及2026/12/23雙廂新報價）
     </footer>
 
   </div>
@@ -327,7 +327,7 @@
         title: '10 萬低保證金方案',
         subtitle: '期初統一 $100,000，期滿淨結清差額',
         badge: '大幅釋放營運現金流｜降低期初門檻',
-        desc: '全車系期初保證金統一降至 10 萬元，保留公司充裕現金流；期滿購回時，按購回款減退還保證金試算結清差額。'
+        desc: '得利卡、Town Ace有既有10萬元方案；PORTER II與卡旺全配尚未報價，不試算。'
       }
     ];
 
@@ -348,124 +348,159 @@
       { mode: 'low', months: 60, years: 5, name: '10萬保證金 ・ 60期 (5年)' }
     ];
 
-    // 2. 格上六款正式報價車型完整數據（源自 6 份書面報價單）
+    // 2. 四款正式報價車型數據
     const VEHICLES = [
-      {
-        id: 'porter',
-        name: 'PORTER II 雙廂(冷藏)',
-        msrp: '118.8 萬',
-        highlightBadge: '★ 獨家冷鏈客製化',
-        specs: '車頭98.8萬+改裝20萬・貨廂 220×167×146cm・23°C恆溫',
-        buyoutPrice: 1170000,
-        annualTax: 10440,
-        annualInsurance: 38000,
-        isPorter: true,
-        plans: {
-          std_36: { monthly: 28300, deposit: 356000, buyoutResidual: 356000 },
-          std_48: { monthly: 24200, deposit: 300000, buyoutResidual: 300000 },
-          std_60: { monthly: 21900, deposit: 238000, buyoutResidual: 238000 },
-          low_36: { monthly: 29600, deposit: 100000, buyoutResidual: 356000 },
-          low_48: { monthly: 25200, deposit: 100000, buyoutResidual: 300000 },
-          low_60: { monthly: 22700, deposit: 100000, buyoutResidual: 238000 }
-        }
+  {
+    "id": "porter",
+    "name": "PORTER II 雙廂（全配）",
+    "shortName": "PORTER II 雙廂（全配）",
+    "msrp": "98.8 萬",
+    "carPrice": 988000,
+    "buyoutPrice": 1069000,
+    "annualTax": 10440,
+    "annualInsurance": 38000,
+    "highlightBadge": "固定棚＋尾門",
+    "specs": "2.5 柴油・6人座・8.1萬改裝；買斷106.9萬（估）",
+    "custom": true,
+    "plans": {
+      "std_36": {
+        "monthly": 27200,
+        "deposit": 297000,
+        "residual": 297000
       },
-      {
-        id: 'delica',
-        name: '中華得利卡 2.4 豪華型',
-        msrp: '83.8 萬',
-        highlightBadge: '傳統廂車大空間',
-        specs: '2.4汽油・8人座・前兩排乘坐評估',
-        buyoutPrice: 825000,
-        annualTax: 17410,
-        annualInsurance: 31000,
-        isPorter: false,
-        plans: {
-          std_36: { monthly: 21000, deposit: 250000, buyoutResidual: 250000 },
-          std_48: { monthly: 18200, deposit: 210000, buyoutResidual: 210000 },
-          std_60: { monthly: 16400, deposit: 168000, buyoutResidual: 168000 },
-          low_36: { monthly: 21900, deposit: 100000, buyoutResidual: 250000 },
-          low_48: { monthly: 18900, deposit: 100000, buyoutResidual: 210000 },
-          low_60: { monthly: 16900, deposit: 100000, buyoutResidual: 168000 }
-        }
+      "std_48": {
+        "monthly": 23200,
+        "deposit": 247000,
+        "residual": 247000
       },
-      {
-        id: 'zinger_high',
-        name: '中華 Zinger 精選型',
-        msrp: '78.9 萬',
-        highlightBadge: '',
-        specs: '1.5T渦輪・8速自排・Level 2 智駕安全',
-        buyoutPrice: 779000,
-        annualTax: 11920,
-        annualInsurance: 29500,
-        isPorter: false,
-        plans: {
-          std_36: { monthly: 20600, deposit: 240000, buyoutResidual: 240000 },
-          std_48: { monthly: 17700, deposit: 198000, buyoutResidual: 198000 },
-          std_60: { monthly: 16000, deposit: 158000, buyoutResidual: 158000 },
-          low_36: { monthly: 21100, deposit: 100000, buyoutResidual: 240000 },
-          low_48: { monthly: 18100, deposit: 100000, buyoutResidual: 198000 },
-          low_60: { monthly: 16200, deposit: 100000, buyoutResidual: 158000 }
-        }
-      },
-      {
-        id: 'zinger_std',
-        name: '中華 Zinger 標緻型',
-        msrp: '72.9 萬',
-        highlightBadge: '',
-        specs: '1.5T渦輪・8速自排・休旅級舒適底盤',
-        buyoutPrice: 719000,
-        annualTax: 11920,
-        annualInsurance: 28000,
-        isPorter: false,
-        plans: {
-          std_36: { monthly: 19500, deposit: 219000, buyoutResidual: 219000 },
-          std_48: { monthly: 16700, deposit: 183000, buyoutResidual: 183000 },
-          std_60: { monthly: 15100, deposit: 146000, buyoutResidual: 146000 },
-          low_36: { monthly: 19900, deposit: 100000, buyoutResidual: 219000 },
-          low_48: { monthly: 17000, deposit: 100000, buyoutResidual: 183000 },
-          low_60: { monthly: 15300, deposit: 100000, buyoutResidual: 146000 }
-        }
-      },
-      {
-        id: 'jspace',
-        name: '中華 J Space 1.5 精緻型',
-        msrp: '61.3 萬',
-        highlightBadge: '',
-        specs: '1.5汽油・5人座・新世代靈活都會廂車',
-        buyoutPrice: 605000,
-        annualTax: 11920,
-        annualInsurance: 25000,
-        isPorter: false,
-        plans: {
-          std_36: { monthly: 16900, deposit: 184000, buyoutResidual: 184000 },
-          std_48: { monthly: 14500, deposit: 154000, buyoutResidual: 154000 },
-          std_60: { monthly: 13200, deposit: 123000, buyoutResidual: 123000 },
-          low_36: { monthly: 17200, deposit: 100000, buyoutResidual: 184000 },
-          low_48: { monthly: 14700, deposit: 100000, buyoutResidual: 154000 },
-          low_60: { monthly: 13300, deposit: 100000, buyoutResidual: 123000 }
-        }
-      },
-      {
-        id: 'townace',
-        name: 'TOYOTA Town Ace 標準版',
-        msrp: '60.0 萬',
-        highlightBadge: '低牌價車款',
-        specs: '1.5汽油・5人座・都會商用廂車',
-        buyoutPrice: 592000,
-        annualTax: 11920,
-        annualInsurance: 24500,
-        isPorter: false,
-        plans: {
-          std_36: { monthly: 14400, deposit: 180000, buyoutResidual: 180000 },
-          std_48: { monthly: 12600, deposit: 150000, buyoutResidual: 150000 },
-          std_60: { monthly: 11500, deposit: 120000, buyoutResidual: 120000 },
-          low_36: { monthly: 14700, deposit: 100000, buyoutResidual: 180000 },
-          low_48: { monthly: 12800, deposit: 100000, buyoutResidual: 150000 },
-          low_60: { monthly: 11600, deposit: 100000, buyoutResidual: 120000 }
-        }
+      "std_60": {
+        "monthly": 20900,
+        "deposit": 198000,
+        "residual": 198000
       }
-    ];
-
+    }
+  },
+  {
+    "id": "kia",
+    "name": "KIA 卡旺 K2500 雙廂（全配）",
+    "shortName": "卡旺 K2500 雙廂（全配）",
+    "msrp": "103.8 萬",
+    "carPrice": 1038000,
+    "buyoutPrice": 1119000,
+    "annualTax": 10440,
+    "annualInsurance": 38000,
+    "highlightBadge": "固定棚＋尾門",
+    "specs": "2.5 柴油・6人座・8.1萬改裝；買斷111.9萬（估）",
+    "custom": true,
+    "plans": {
+      "std_36": {
+        "monthly": 27900,
+        "deposit": 310000,
+        "residual": 310000
+      },
+      "std_48": {
+        "monthly": 23800,
+        "deposit": 260000,
+        "residual": 260000
+      },
+      "std_60": {
+        "monthly": 21400,
+        "deposit": 210000,
+        "residual": 210000
+      }
+    }
+  },
+  {
+    "id": "delica",
+    "name": "中華得利卡 2.4 豪華型",
+    "shortName": "得利卡 2.4L",
+    "msrp": "83.8 萬",
+    "carPrice": 838000,
+    "buyoutPrice": 825000,
+    "annualTax": 17410,
+    "annualInsurance": 31000,
+    "highlightBadge": "",
+    "specs": "2.4汽油・8人座・前兩排乘坐評估",
+    "custom": false,
+    "plans": {
+      "std_36": {
+        "monthly": 21000,
+        "deposit": 250000,
+        "residual": 250000
+      },
+      "low_36": {
+        "monthly": 21900,
+        "deposit": 100000,
+        "residual": 250000
+      },
+      "std_48": {
+        "monthly": 18200,
+        "deposit": 210000,
+        "residual": 210000
+      },
+      "low_48": {
+        "monthly": 18900,
+        "deposit": 100000,
+        "residual": 210000
+      },
+      "std_60": {
+        "monthly": 16400,
+        "deposit": 168000,
+        "residual": 168000
+      },
+      "low_60": {
+        "monthly": 16900,
+        "deposit": 100000,
+        "residual": 168000
+      }
+    }
+  },
+  {
+    "id": "townace",
+    "name": "TOYOTA Town Ace 標準版",
+    "shortName": "Town Ace 標準版",
+    "msrp": "60.0 萬",
+    "carPrice": 600000,
+    "buyoutPrice": 592000,
+    "annualTax": 11920,
+    "annualInsurance": 24500,
+    "highlightBadge": "",
+    "specs": "1.5汽油・5人座・都會商用廂車",
+    "custom": false,
+    "plans": {
+      "std_36": {
+        "monthly": 14400,
+        "deposit": 180000,
+        "residual": 180000
+      },
+      "low_36": {
+        "monthly": 14700,
+        "deposit": 100000,
+        "residual": 180000
+      },
+      "std_48": {
+        "monthly": 12600,
+        "deposit": 150000,
+        "residual": 150000
+      },
+      "low_48": {
+        "monthly": 12800,
+        "deposit": 100000,
+        "residual": 150000
+      },
+      "std_60": {
+        "monthly": 11500,
+        "deposit": 120000,
+        "residual": 120000
+      },
+      "low_60": {
+        "monthly": 11600,
+        "deposit": 100000,
+        "residual": 120000
+      }
+    }
+  }
+];
     // 狀態管理
     let selectedMode = 'std';      // 'std' 或 'low'
     let selectedMonths = 36;       // 36, 48, 60
@@ -479,7 +514,7 @@
     }
 
     // 共用核心引擎
-    // 共用試算引擎 v2026.12.22；兩份 HTML 各自內嵌相同版本，避免額外依賴。
+    // 共用試算引擎 v2026.12.23；兩份 HTML 各自內嵌相同版本，避免額外依賴。
     // 以租期結束日為比較截止日；若期滿購回，該日之後折舊/稅益不納入。
     const TAX_SCENARIO_LABELS = {
       estimate: '5% 可扣抵＋20% 營所稅（情境）',
@@ -534,6 +569,7 @@
       scenario = scenario ?? document.getElementById('taxScenario').value;
       const planKey = `${mode}_${months}`;
       const pData = vehicle.plans[planKey];
+      if (!pData) return null;
       const years = months / 12;
       const l = calculateLease(vehicle,pData,months,scenario,includePeaceOfMind?500:0);
       const b = calculatePurchase(vehicle,years,scenario);
@@ -604,7 +640,7 @@
       }).join('');
     }
 
-    // 渲染 STEP 2：六款車型選擇卡片（隨第一步方案動態顯示月租金與保證金）
+    // 渲染 STEP 2：四款車型選擇卡片（隨第一步方案動態顯示月租金與保證金）
     function renderVehicleCards() {
       const container = document.getElementById('vehicleCardsContainer');
       const includePeaceOfMind = document.getElementById('peaceOfMindToggle').checked;
@@ -614,6 +650,7 @@
       container.innerHTML = VEHICLES.map(v => {
         const isSelected = v.id === selectedVehicleId;
         const pData = v.plans[planKey];
+        if(!pData) return `<button type="button" disabled class="text-left rounded-2xl p-4 border border-slate-200 bg-slate-100 opacity-70 cursor-not-allowed"><div class="text-sm font-bold text-slate-800">${v.name}</div><p class="text-xs text-slate-600 mt-2">牌價 ${v.msrp}｜10萬保證金方案未報價</p><p class="text-xs text-slate-500 mt-2">${v.specs}</p></button>`;
         const currentMonthly = pData.monthly + addonFee;
 
         const cardClasses = isSelected
@@ -630,7 +667,7 @@
               <div class="flex items-start justify-between gap-2">
                 <span class="text-sm sm:text-base font-extrabold text-slate-900">${v.name}</span>
                 ${v.highlightBadge ? `
-                  <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md ${v.isPorter ? 'bg-indigo-600 text-white' : 'bg-emerald-100 text-emerald-800'}">
+                  <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md ${v.custom ? 'bg-indigo-600 text-white' : 'bg-emerald-100 text-emerald-800'}">
                     ${v.highlightBadge}
                   </span>
                 ` : ''}
@@ -653,6 +690,7 @@
 
     // 渲染深藍色儀表板、KPI 卡片、圖表、明細與總比較表
     function renderDashboard() {
+      if (!VEHICLES.find(v=>v.id===selectedVehicleId)?.plans[`${selectedMode}_${selectedMonths}`]) selectedVehicleId=VEHICLES.find(v=>v.plans[`${selectedMode}_${selectedMonths}`]).id;
       const modeObj = DEPOSIT_MODES.find(m => m.id === selectedMode);
       const vehicle = VEHICLES.find(v => v.id === selectedVehicleId);
       const includePeaceOfMind = document.getElementById('peaceOfMindToggle').checked;
@@ -715,11 +753,11 @@
 
       // 6. 更新底部左欄：官方報價單合約條件與明細
       const detailsList = document.getElementById('contractDetailsList');
-      const customPorterItem = vehicle.isPorter
-        ? `<li class="text-amber-300 font-semibold">客製化冷鏈規格：車廂體 2200×1670×1460mm、內底版白鐵浪板、STA-818H 冷藏機（25°C ~ -5°C）。</li>`
+      const customPorterItem = vehicle.custom
+        ? `<li class="text-amber-300 font-semibold">客製化：固定帆布鐵架（含後簾、規劃離地200cm）、單缸單片3尺電動升降尾門、防水墊、倒車雷達；含行車記錄器＋電子後視鏡。</li>`
         : '';
       const peaceItem = includePeaceOfMind
-        ? `<li class="text-sky-300 font-semibold">已加購「安心用車升級（+$500/月）」：依原方案加計代步車服務費；不假設包含免費保養維修。</li>`
+        ? `<li class="text-sky-300 font-semibold">已試算安心用車（+$500/月）：服務適用性與費用須依最新合約；不假設包含免費保養維修。</li>`
         : `<li class="text-slate-400">目前未勾選「安心用車升級」（日常保養維修由客戶自理；安心用車另依約）。</li>`;
 
       detailsList.innerHTML = `
@@ -730,7 +768,7 @@
         <li><strong>期滿處置彈性：</strong>${selectedMonths} 期屆滿可選擇依設定購回價（${formatCurrency(calc.buyoutResidual)}，退還保證金 ${formatCurrency(calc.deposit)} 後淨結清 ${formatCurrency(calc.tailPayment)}）買斷過戶，或選擇續租。</li>
       `;
 
-      // 7. 更新底部右欄：寶齡富錦生技財務採購評估建議
+      // 7. 更新底部右欄：買斷與租購支出比較
       const adviceBox = document.getElementById('financialAdviceBox');
       const grossDiff=calc.totalLeasingGross-calc.totalBuyoutGross;
       const compare=(d)=>d===0?'兩方案相同':d>0?`租購多支出 ${formatCurrency(d)}`:`租購少支出 ${formatCurrency(-d)}`;
@@ -839,14 +877,15 @@
       });
     }
 
-    // 渲染底部「所選車款格上全六種合約方案橫向總比較表」
+    // 渲染底部「所選車款格上各合約方案橫向總比較表」
     function renderComparisonTable(vehicle, includePeaceOfMind) {
       document.getElementById('comparisonTableTitle').textContent =
-        `【${vehicle.name}】格上全六種合約方案（標準保證金 vs 10萬保證金 × 36/48/60期）總比較表`;
+        `【${vehicle.name}】格上各合約方案（標準保證金 vs 10萬保證金 × 36/48/60期）總比較表`;
 
       const tbody = document.getElementById('comparisonTableBody');
       tbody.innerHTML = ALL_PLAN_COMBINATIONS.map(combo => {
         const c = calculateFinancials(vehicle, combo.mode, combo.months, includePeaceOfMind);
+        if(!c) return `<tr class="bg-slate-50 text-slate-500"><td class="py-3.5 px-4">${combo.name}</td><td class="py-3.5 px-4" colspan="9">未報價，不試算</td></tr>`;
         const isCurrent = (combo.mode === selectedMode && combo.months === selectedMonths);
         const rowBg = isCurrent ? 'bg-blue-50/70 font-semibold' : 'hover:bg-slate-50';
         const diffHtml = c.netSavings >= 0
@@ -896,6 +935,7 @@
 
     // 切換車型
     function selectVehicle(vehicleId) {
+      if(!VEHICLES.find(v=>v.id===vehicleId)?.plans[`${selectedMode}_${selectedMonths}`])return;
       selectedVehicleId = vehicleId;
       renderDashboard();
     }
